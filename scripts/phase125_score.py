@@ -2,6 +2,17 @@
 from pathlib import Path
 import numpy as np
 from phase125_estimate import estimate
+from itertools import product
+
+
+def minimum(g):
+    # Integral shortest squared norm. Exclude all omitted vectors by an eigenvalue bound.
+    step = 3
+    v = np.array(list(product(range(-step,step+1),repeat=4)))
+    v = v[np.any(v,axis=1)]
+    a = ((v@g)*v).sum(axis=1).min()
+    assert np.linalg.eigvalsh(g).min()*(step+1)**2 > a
+    return a
 
 
 def reference(sides):
@@ -33,15 +44,19 @@ def test(data, sides, repeats=100):
     omega, r, b = (data[k] for k in ("omega","readings","blocks"))
     n = len(b)
     target, other = reference(sides), reference(18-sides)
+    own, alt = minimum(target), minimum(other)
+    print("Basis-independent minima",own,alt)
     norm = np.linalg.norm
     print("sides",sides,"relative target distance",norm(other-target)/norm(target))
     def score(mask):
         estimates = estimate(omega,r[mask],b[mask])
         result = [norm(estimates[k]-target)/norm(target) for k in ("median","moment","projected")]
+        m = minimum(estimates["projected"])
         result += [float(norm(estimates["projected"]-target)<norm(estimates["projected"]-other)),
-                   float(np.linalg.eigvalsh(estimates["median"]).min() > 1e-9)]
+                   float(np.linalg.eigvalsh(estimates["median"]).min() > 1e-9),
+                   float(abs(m-own)<abs(m-alt))]
         return np.array(result)
-    print("n median moment projected nearest medianSPD")
+    print("n median moment projected nearest medianSPD nearestMinimum")
     for j in (100,300,1000,3000,n):
         keep = b <= b[j-1]
         print(keep.sum(),score(keep))
@@ -56,7 +71,7 @@ def test(data, sides, repeats=100):
             stats.append(score(mask))
         s = np.array(stats)
         print(name,fraction,"median errors",np.median(s[:,:3],axis=0),
-              "projected p90",np.quantile(s[:,2],.9),"nearest and SPD",s[:,3:].sum(axis=0))
+              "projected p90",np.quantile(s[:,2],.9),"nearest, SPD, nearestMinimum",s[:,3:].sum(axis=0))
 
 
 if __name__ == "__main__":
