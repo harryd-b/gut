@@ -29,7 +29,7 @@ def elements(n, limit, extra, geometry=None):
     maxtrace = np.cosh(limit/2)
     radius = np.sinh(limit/2)*r*extra
     a, b = np.array([1+0j]), np.array([0j])
-    v = np.zeros((1,4),dtype=np.int16)
+    v = np.zeros((1,h.shape[1]),dtype=np.int16)
     chunks = []
     visited = 0
     while len(a):
@@ -64,7 +64,7 @@ def elements(n, limit, extra, geometry=None):
     return [np.concatenate(col) for col in zip(*chunks)]
 
 
-def generate(n, limit, extra=1.0, geometry=None):
+def generate(n, limit, extra=1.0, geometry=None, raw=False):
     a,b,v = elements(n,limit,extra,geometry)
     cs, r, z, _ = polygon(n) if geometry is None else geometry
     def coords(x,y):
@@ -113,7 +113,7 @@ def generate(n, limit, extra=1.0, geometry=None):
     order = np.argsort(lengths)
     lengths = lengths[order]
     p,o = basis()
-    readings = v[use[order]] @ o.T @ p
+    readings = v[use[order]] if raw else v[use[order]] @ o.T @ p
     blocks = np.r_[0,np.cumsum(np.diff(lengths)>1e-7)]
     hist = np.bincount(blocks)
     print(n, "primitive",len(use),"first",lengths[0],"counts",hist[:12],flush=True)
@@ -121,7 +121,10 @@ def generate(n, limit, extra=1.0, geometry=None):
         assert np.array_equal(hist[:10],[12,12,24,48,24,24,4,48,24,96])
     if geometry is None and n == 8:
         assert np.isclose(lengths[0],2*np.arccosh(cs),rtol=1e-7)
-    return dict(omega=p.T@o@p, readings=readings, blocks=blocks), lengths
+    result = dict(readings=readings, blocks=blocks)
+    if not raw:
+        result["omega"] = p.T@o@p
+    return result, lengths
 
 
 if __name__ == "__main__":
