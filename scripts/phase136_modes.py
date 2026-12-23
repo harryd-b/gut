@@ -1,11 +1,12 @@
 """Dimensionless geometric checks. Neither trial dynamics is a mass prediction."""
 import argparse
 import csv
-from math import asinh, ceil, cosh, exp, hypot, isclose, pi, sinh
+from math import acosh, asinh, ceil, cosh, exp, hypot, isclose, pi, sinh
 from pathlib import Path
 
 import numpy as np
-from phase134_mass import rows as marked_rows
+from phase134_mass import length, rows as marked_rows
+from phase126_shapes import polygon, shapes
 
 
 def length_check(L, n):
@@ -78,6 +79,33 @@ def current(L):
     return int(n[j]), omega[j]
 
 
+def extended():
+    """Exploratory follow-up after the four-word test, not a blind sample."""
+    for name, delta in shapes():
+        c, _, z, h = polygon(delta)[1]
+        a = acosh(c[0])
+        # Off-diagonal product of b in the eigenbasis of a.
+        bc = (z[1]*np.conj(z[0])/abs(z[0])).imag**2
+        prev = None
+        first = None
+        for k in range(1, 61):
+            word = [0]*k + [1] + [4]*(k-1) + [5]
+            assert h[word].sum(0).tolist() == [1, 0, 0, 0]
+            L = length(word, c, z)
+            halftrace = (1+bc)*cosh(a) - bc*cosh((2*k-1)*a)
+            assert abs(L-2*acosh(abs(halftrace))) < 1e-10
+            n, freq = current(L)
+            if prev:
+                assert L > prev[0]
+                if k == 2:
+                    assert freq < prev[2]
+                if first is None and freq-prev[2] > 1e-10:
+                    first = [name, k-1, *prev, k, L, n, freq]
+            prev = (L, n, freq)
+        assert first is not None
+        yield first
+
+
 def run():
     rows, errors, det_errors = [], [], []
     for shape, word, L, *_ in marked_rows():
@@ -104,8 +132,18 @@ def run():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--reversals", type=Path)
     args = parser.parse_args()
     data = run()
+    turns = list(extended())
+    print("first upward steps ending at", [(r[0], r[5]) for r in turns])
+    if args.reversals:
+        with args.reversals.open("w", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            writer.writerow(["shape", "k_before", "length_before", "mode_before",
+                             "min_before", "k_after", "length_after", "mode_after",
+                             "min_after"])
+            writer.writerows(turns)
     if args.out:
         with args.out.open("w", newline="") as stream:
             writer = csv.writer(stream, lineterminator="\n")
