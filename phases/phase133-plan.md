@@ -90,3 +90,70 @@ Commit the premise audit, exact control checks and decision report
 separately. Only after the mechanism survives should we test its stability
 on the thirteen marked geometries. No search over particle data or fitted
 prime lists enters this phase.
+
+## Execution order and recorded evidence
+
+### 133A. Establish what a single observation can distinguish
+
+Before optimising cost, write out the conditional outcome law P(y|K)
+and the conditional state for every outcome. Freeze the operational
+definition of elementary before inspecting periods. Record the distinction
+between a formal commutator, a repeatable statistical estimate and an
+exact single-shot record. For the last, check disjoint outcome supports
+for distinct residues. For the statistical version require distinct
+distributions and report it separately. A scalar multiplying a whole
+state cannot itself serve as a detector.
+
+If the apparatus cannot be derived, name the first missing map and stop
+the claim of physical necessity there. Continue with conditional controls
+only. If the class readout is available, check that inputs with identical
+K have identical laws under the same calibration even when lengths differ.
+Otherwise a detector might just be distinguishing geometry.
+
+### 133B. Make the order-four challenge non-vacuous
+
+The twelve shortest regular carriers give only -1, 0 and 1. With those
+inputs alone a device need never display a fourth value. Use the marked
+octagon convention I(a,b)=1 and the primitive words w_n from
+[Phase 132](phase132-results.md). Keep b fixed as probe, with equal
+nonzero charges and the same period setting throughout.
+
+| Source | K against b | Role |
+|---|---:|---|
+| a c^-1 | 0 | Zero from cancellation between distinct generator contributions |
+| a | 1 | Unit calibration |
+| w_2 | 2 | Same parity as zero, distinct full signal |
+| a^-1 | -1 | Orientation and second odd residue |
+| w_4 | 4 | Test recurrence against zero |
+| w_5 | 5 | Test recurrence against one |
+
+Verify signs, primitivity and admissibility before using these inputs.
+Do not assume an inverse has the same physical charge assignment.
+If reversal is disallowed use w_3 for residue three and record the
+missing reversal test. Check the zero source is physically admissible
+and that a vanishing total pairing is distinguishable from no coupling.
+Any inaccessible residue leaves this experimental challenge incomplete.
+For other candidate orders extend with w_n and test recurrence at N
+and N+1. Finite samples cannot prove a universal period.
+
+### 133C. Compare the same physical task
+
+For each input record the resource budget, full signal, grouped signal,
+conditional state, charge balance, flow parameter, E1 value and reset
+assumptions. For a parity task compare direct parity with full readout
+followed by grouping. For a signed task require both protocols to
+distinguish +1 from -1. A cheaper detector that cannot do the task
+does not win. Separate classical memory savings from any changes in
+the underlying carrier. Repeat with each physical constraint removed,
+holding the others fixed.
+
+### 133D. Decide what follows
+
+First report whether an elementary observation exists in the audited
+model. Then report whether its output must be additive, finite and
+without proper nontrivial additive quotients, in that order. For each
+step give a derivation, a counterexample, or the missing premise.
+Require a nonempty example before claiming a universal prime rule.
+Keep the choice of a particular prime and selection of genus outside
+the verdict. Archive the inputs, exact controls and decision table
+in separate commits. This document records planned tests only.
