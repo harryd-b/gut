@@ -28,7 +28,7 @@ def mesh(vertices, depth):
     return z,f,boundary.reshape(8,-1)
 
 
-def solve(vertices, depth):
+def solve(vertices, depth, return_values=False):
     z,f,edge = mesh(vertices,depth)
     u = z[f]
     v = np.roll(u,-1,axis=1)
@@ -59,6 +59,8 @@ def solve(vertices, depth):
     x = spsolve((P.T@a@P).tocsc(),-P.T@(a@jump))
     values = (jump+P@x) @ np.linalg.inv(basis()[0].T)
     g = values.T@(a@values)
+    if return_values:
+        return values, g
     om = basis()[0].T@basis()[1]@basis()[0]
     return g, compatible(g,om)
 
