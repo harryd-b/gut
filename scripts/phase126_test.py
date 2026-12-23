@@ -90,7 +90,7 @@ if __name__=="__main__":
                 data = dict(file)
             for case in ("budget","block","loss","bias","noise"):
                 sizes = {"loss":[180,900],"bias":[900],"noise":[900]}.get(
-                    case,[12,24,48,100,200,500,1000,1800,3000,6000])
+                    case,[4,5,6,7,8,9,10,11,12,24,48,100,200,500,1000,1800,3000,6000])
                 for n in sizes:
                     for row in experiment(data,t,case,n):
                         w.writerow([name]+row)

@@ -8,7 +8,7 @@ from phase125_generate import generate
 def shapes():
     yield "O", np.zeros(4)
     for key, vec in [("A",[1,-1,.35,-.35]), ("B",[1,.4,-.55,-.85])]:
-        for t in (-.20,-.08,.08,.20):
+        for t in (-.20,-.08,-.02,.02,.08,.20):
             yield key+("%+d"%round(100*t)), t*np.array(vec)
 
 
@@ -33,6 +33,8 @@ if __name__ == "__main__":
     folder = Path(sys.argv[1])
     folder.mkdir(exist_ok=True)
     for name, d in shapes():
+        if "--near" in sys.argv and not name.endswith(("-2","+2")):
+            continue
         print(name, flush=True)
         data, lengths = generate(8,float(sys.argv[2]),float(sys.argv[3]),polygon(d)[1])
         np.savez_compressed(folder/(name+".npz"),**data)
