@@ -66,6 +66,33 @@ def sample(L, profile, offset, dx):
     return values[0], (values[2]-values[1])/8
 
 
+def cocycle_check(L, profile):
+    # Test both scalar and Weyl components of c'(L) at two flow times.
+    y = np.arange(-L-16, 16, 0.005)
+    def p(shift):
+        return ramp(y+shift, profile, 0)
+
+    def B(f, g):
+        return np.sum(f*np.gradient(g))
+
+    def k(s):
+        return p(-s)-p(0)
+
+    def d(s):
+        return p(-s)-p(L-s)
+
+    def phase(s):
+        return B(k(s), d(s)) + B(d(0), d(s))/2
+
+    s, t = 0.43, 0.81
+    z = d(0)-d(s)
+    translated = d(s)-d(s+t)
+    assert np.allclose(z+translated, d(0)-d(s+t))
+    combined = phase(s)+phase(t)-B(k(s), translated)-B(z, translated)/2
+    assert abs(phase(s+t)-combined) < 1e-10
+    return phase(s)
+
+
 def run():
     a, b, c = geometry()
     rows = []
@@ -80,7 +107,8 @@ def run():
             assert abs(first-fine) < 2e-5
             assert abs(shifted-fine) < 1e-8
             assert max(abs(x-target) for x in (slope, refined, moved)) < 1e-7
-            rows.append([profile, step, L, fine, refined, moved, target])
+            rows.append([profile, step, L, fine, refined, moved, target,
+                         cocycle_check(L, profile)])
     assert all(x[2:] == y[2:] for x, y in zip(rows[:5], rows[5:10]))
     assert abs(rows[0][3]-rows[10][3]) > 1e-3
     print("maximum slope error", max(abs(row[4]-row[6]) for row in rows))
@@ -96,6 +124,6 @@ if __name__ == "__main__":
         with open(args.out, "w", newline="") as stream:
             writer = csv.writer(stream, lineterminator="\n")
             writer.writerow(["profile", "step", "length", "first_norm_squared",
-                             "slope", "shifted_slope", "E1"])
+                             "slope", "shifted_slope", "E1", "relative_phase_s043"])
             for name, step, *values in rows:
                 writer.writerow([name, step, *[round(x, 10) for x in values]])
