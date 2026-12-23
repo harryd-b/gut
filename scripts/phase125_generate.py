@@ -24,8 +24,8 @@ def polygon(n):
     return c, r, z, np.vstack([u,-u])
 
 
-def elements(n, limit, extra):
-    c, r, z, h = polygon(n)
+def elements(n, limit, extra, geometry=None):
+    cs, r, z, h = polygon(n) if geometry is None else geometry
     maxtrace = np.cosh(limit/2)
     radius = np.sinh(limit/2)*r*extra
     a, b = np.array([1+0j]), np.array([0j])
@@ -35,14 +35,21 @@ def elements(n, limit, extra):
     while len(a):
         children = []
         for k, w in enumerate(z):
+            c = cs if geometry is None else cs[k]
             # Left multiplication. The nearest inward side determines one parent.
             x = c*a + w*b.conj()
             good = (abs(x) <= np.hypot(1,radius)+1e-7) & (abs(x) > abs(a)+1e-8)
             y = c*b[good] + w*a[good].conj()
             x = x[good]
-            angle = np.angle(y*x)*n/(2*np.pi)
-            parent = np.floor(angle+0.5+1e-10).astype(int) % n
-            ok = parent == k
+            if geometry is None:
+                angle = np.angle(y*x)*n/(2*np.pi)
+                parent = np.floor(angle+0.5+1e-10).astype(int) % n
+                ok = parent == k
+            else:
+                # Choose the first side pairing that strictly reduces displacement.
+                ok = np.ones(len(x),dtype=bool)
+                for j in range(k):
+                    ok &= abs(cs[j]*x-z[j]*y.conj()) >= abs(x)-1e-8
             if ok.any():
                 children.append((x[ok], y[ok], v[good][ok]+h[k]))
         if not children:
@@ -57,9 +64,9 @@ def elements(n, limit, extra):
     return [np.concatenate(col) for col in zip(*chunks)]
 
 
-def generate(n, limit, extra=1.0):
-    a,b,v = elements(n,limit,extra)
-    c, r, z, _ = polygon(n)
+def generate(n, limit, extra=1.0, geometry=None):
+    a,b,v = elements(n,limit,extra,geometry)
+    cs, r, z, _ = polygon(n) if geometry is None else geometry
     def coords(x,y):
         return np.column_stack([x.real,x.imag,y.real,y.imag])
     tree = cKDTree(coords(a,b))
@@ -71,7 +78,8 @@ def generate(n, limit, extra=1.0):
         dist, j = tree.query(coords(x,y))
         assert dist.max(initial=0) < 1e-5, (dist.max(),len(j))
         return j
-    for w in z:
+    for k,w in enumerate(z):
+        c = cs if geometry is None else cs[k]
         x,y = c*a+w*b.conj(), c*b+w*a.conj()
         u,t = c*x-y*w.conjugate(), c*y-x*w
         ok = abs(t) <= radius-1e-7
@@ -109,9 +117,10 @@ def generate(n, limit, extra=1.0):
     blocks = np.r_[0,np.cumsum(np.diff(lengths)>1e-7)]
     hist = np.bincount(blocks)
     print(n, "primitive",len(use),"first",lengths[0],"counts",hist[:12],flush=True)
-    if n == 8 and limit >= 8.3:
+    if geometry is None and n == 8 and limit >= 8.3:
         assert np.array_equal(hist[:10],[12,12,24,48,24,24,4,48,24,96])
-    assert np.isclose(lengths[0],2*np.arccosh(c),rtol=1e-7) if n==8 else True
+    if geometry is None and n == 8:
+        assert np.isclose(lengths[0],2*np.arccosh(cs),rtol=1e-7)
     return dict(omega=p.T@o@p, readings=readings, blocks=blocks), lengths
 
 
