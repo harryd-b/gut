@@ -78,6 +78,27 @@ def line_test(x, weights):
         print("line power", t, exponent)
 
 
+def frame_test(x, w, b, db):
+    # Same amplitude and support, different edge shaping h -> h^2.
+    minima = []
+    for derivative in (db, 2*b*db):
+        density = w*derivative**2
+        a, c, d = (density @ x**j for j in range(3))
+        optimum = np.sqrt(a*d-c*c)/2
+        minima.append(optimum)
+        # Directly push x to y=(x-center)/scale, including a displaced frame.
+        for center, scale in ((c/a, 2*optimum/a), (0.7, 0.4), (-1.5, 2.1)):
+            y = (x-center)/scale
+            weights = density*scale
+            aa, cc, dd = (weights @ y**j for j in range(3))
+            assert np.isclose(np.sqrt(aa*dd-cc*cc)/2, optimum)
+            assert (aa+dd)/4 >= optimum - 1e-12
+            if center == c/a:
+                assert np.isclose((aa+dd)/4, optimum)
+    assert not np.isclose(*minima)
+    print("frame minima at equal height", minima)
+
+
 def run():
     mode_test()
     check_edges()
@@ -85,6 +106,7 @@ def run():
     b = bump(x)
     line_test(x, w*b)
     db = -2*x*b/(1-x*x)**2
+    frame_test(x, w, b, db)
     theta = 2*pi*np.arange(16384)/16384-pi
     mass, mean, mu1 = circle(bump(np.tan(theta/2)))
     p0 = exp(-mass)
