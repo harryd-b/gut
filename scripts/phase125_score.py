@@ -76,16 +76,17 @@ def test(data, sides, repeats=100):
 
 if __name__ == "__main__":
     import sys
-    root = Path(sys.argv[1])
+    root = Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1]/"data"/"phase125"
     np.set_printoptions(precision=6,suppress=True)
     for key,sides in (("A",8),("B",10)):
         with np.load(root/(key+"max.npz")) as data:
             full = canonical(data)
-            for suffix in ("125","extra"):
+            for suffix in (("125","extra") if len(sys.argv)>1 else ()):
                 with np.load(root/(key+suffix+".npz")) as other:
                     short = canonical(other)
                     assert short == full[:len(short)]
                     if suffix=="extra":
                         assert len(short)==len(full)
-            print("prefix and expanded search agree",key)
+            if len(sys.argv)>1:
+                print("prefix and expanded search agree",key)
             test(data, sides)
