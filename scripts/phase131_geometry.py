@@ -27,10 +27,10 @@ def predict(geometry):
     return counts, form, counts @ form @ counts.T
 
 
-def segments(geometry, offset):
+def segments(geometry, offset, words=WORDS):
     c, _, z, _ = geometry
-    a, b = np.ones(len(WORDS), complex), np.zeros(len(WORDS), complex)
-    for j, word in enumerate(WORDS):
+    a, b = np.ones(len(words), complex), np.zeros(len(words), complex)
+    for j, word in enumerate(words):
         for i in word:
             a[j], b[j] = (c[i]*a[j] + z[i]*b[j].conjugate(),
                           c[i]*b[j] + z[i]*a[j].conjugate())
@@ -50,9 +50,9 @@ def cross(u, v):
     return (u.conjugate()*v).imag
 
 
-def geometric(geometry, offset=0.037):
+def geometric(geometry, offset=0.037, words=WORDS, unsigned=False):
     # Count intersections of one period with translated periods, no homology.
-    seg, lengths = segments(geometry, offset)
+    seg, lengths = segments(geometry, offset, words)
     radius = 2*np.arctanh(abs(seg).max())
     # An intersecting translate moves the origin by at most twice radius.
     a, b, _ = elements(8, 2*radius + 1e-6, 1/geometry[1], geometry)
@@ -70,5 +70,6 @@ def geometric(geometry, offset=0.037):
         s = cross(delta[ok], u)/det[ok]
         margin = np.minimum.reduce([s, t, 1-s, 1-t])
         assert np.all(abs(margin) > 1e-8)
-        out[i, j] = np.sign(det[ok][margin > 0]).sum()
-    return out - out.T, lengths
+        hits = det[ok][margin > 0]
+        out[i, j] = len(hits) if unsigned else np.sign(hits).sum()
+    return (out + out.T if unsigned else out - out.T), lengths
