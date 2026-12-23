@@ -46,7 +46,7 @@ def line(a,b,t,n):
     return real+0.5j*q@(f*dg),cross
 
 
-def spectral(a,b,n):
+def spectral(a,b,n,times=TIMES):
     # Whole-line trapezoid for the frequency integral. Transform both
     # bumps on the corresponding periodic time grid using real FFTs.
     dw = 16/n
@@ -66,7 +66,7 @@ def spectral(a,b,n):
     scale[1:] = w/(-2*PI*np.expm1(-2*PI*w))
     mid = weights*scale*np.exp(-PI*omega)
     pos,neg = weights*scale,weights*scale*np.exp(-2*PI*omega)
-    for t in TIMES:
+    for t in times:
         phase = np.exp(-1j*omega*t)
         yield t,phase@pos+phase.conj()@neg,2*phase.real@mid
 
