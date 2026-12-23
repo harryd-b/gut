@@ -25,6 +25,8 @@ The squared negative part is continuously differentiable even where R = 0. The c
 
 Indeed if the integral vanished, R₋ would be weakly constant on a connected filling and zero on the band. This contradicts positive cost. Thus no positive-cost critical metric, including a local minimum, exists even under just these conformal variations. The conclusion also holds fixing only the boundary metric when testing a metric with this collar. It makes no claim about other metrics with arbitrary boundary jets, constrained variations or other actions.
 
+The same direction also rules out stationarity of αN + H for α > 0 whenever H is invariant under conformal changes supported in the interior. This includes the four-dimensional integrated Weyl square from phase 121, any purely topological term and all costs computed only from the fixed collar. The argument says nothing about adding a traceless Ricci penalty, which generally changes under these variations.
+
 ## 2. Exact infimum with the fixed collar
 
 **Claim.** c(X) = max(−Y(X),0)², independently of the prescribed finite positive L.
@@ -52,6 +54,10 @@ The subadditive sequence has a limiting cost per copy equal to inf over n ≥ 1 
 ## 4. Applying the conditional numerical input
 
 For the [reported exact example](https://github.com/openai/math/tree/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026) with Y = −8√2 π, the threshold is exactly 128π² ≈ 1263.31. Every individual smooth collared filling has **strictly greater** cost. For the [reported infinite family](https://github.com/openai/math/tree/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026) with Y ≤ −8√2 π, the threshold is at least that value. No assumption that the bounds hold on every power or every exotic sphere is needed. The exact example's threshold separates infima from the ordinary ball. Their metric cost ranges overlap completely above that threshold.
+
+## Numerical check
+
+[phase122_checks.py](../scripts/phase122_checks.py) compares a central difference with the descent integral on a conformally perturbed cylinder. It also integrates the transition cost and the bound for five values of T. This tests the local formulas on model metrics, with no metric sampled on an exotic sphere.
 
 ## Decision
 
