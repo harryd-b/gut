@@ -54,7 +54,9 @@ def main():
             observed, lengths = geometric(g, offset)
             assert np.array_equal(observed, k), (name, offset, observed-k)
         print(name, lengths.min(), lengths.max())
-        rows.append([name, 66, 28, *[round(x, 10) for x in lengths]])
+        matches = 66 - mismatches(observed, k)
+        held = 28 - mismatches(observed[4:, 4:], k[4:, 4:])
+        rows.append([name, matches, held, *[round(x, 10) for x in lengths]])
     if len(sys.argv) == 2:
         with open(sys.argv[1], "w", newline="") as stream:
             writer = csv.writer(stream, lineterminator="\n")
