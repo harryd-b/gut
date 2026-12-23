@@ -1,0 +1,107 @@
+# Phase 148A | What would a shared clock force?
+
+[Registration](phase148-modular.md). Unrefereed. The thermal time
+[proposal](https://arxiv.org/abs/gr-qc/9406019) takes a state and
+observable algebra as input. Modular invariance keeps that state
+stationary. With a fixed bipartition it does not dynamically turn the
+reference state from separable to entangled. A different state evolving
+under that generator or a moving subsystem is a different question.
+
+## Three different demands on clocks
+
+Let D=diag(3/4,1/4) and use sigma_s(X)=D^(is) X D^(−is).
+The transition |0><1| acquires phase exp(is log 3). The two local
+clocks are identical in all four controls below.
+
+* D tensor D has a factorized joint flow.
+* diag(10,2,2,2)/16 is a faithful mixture of classical product states.
+  Under its joint modular group |0><1| tensor I acquires the factor
+  diag(exp(is log 5),1) on the other bit. The flow spreads observables
+  despite zero entanglement. It does not restrict to the individual
+  modular action.
+* psi=(sqrt(3)|00>+|11>)/2 has the same marginals. Its joint density
+  is singular. Use only its local clocks. Purity and a mixed marginal
+  force entanglement by Schmidt decomposition.
+* Take 90% of this projector and 10% product density. This is faithful.
+  The partial transpose has a middle block with diagonal 0.1(3/16)
+  and off-diagonal 0.9 sqrt(3)/4, hence a negative eigenvalue.
+  Every separable state's partial transpose is positive by linearity.
+
+Stronger compatibility can go the other way. If the faithful joint
+modular group restricts exactly to both local flows, its generator
+differs from log D tensor I + I tensor log D by an operator commuting
+with both matrix factors. This difference is scalar. Normalization
+then forces the product. More generally specifying the entire matrix
+modular action already fixes the density. A common time parameter,
+exact restriction and correlated readings are distinct requirements.
+
+## A sharper question about synchronized readings
+
+With the two marginals fixed, test S = <X tensor X − Y tensor Y>
+for Pauli X,Y. With X(s) = sigma_s(X), Y = −X(pi/(2 log 3)), so
+this uses two local clock settings. The combination is invariant under
+opposite shifts of the two modular parameters. For product components
+with Bloch vectors a,b the contribution is bounded above in magnitude
+by |a_perp| |b_perp|. Cauchy-Schwarz over any separable mixture bounds
+|S| by sqrt((1−<a_z>²)(1−<b_z>²)) = 3/4. The bound is sharp using
+an equal mixture of paired identical pure vectors with z=1/2 and
+opposite choices of the common x sign. The pure and noisy controls
+give sqrt(3) and 0.9 sqrt(3). Thus sufficiently strong correlations
+between two clock settings rule out separability. That strength is
+an extra datum. This is neither a Bell test nor a predicted current
+value. No such clock-readout law was supplied by the carrier.
+
+## Two separated windows in the actual vacuum current model
+
+There is a stronger conditional result here. In the [146 vacuum
+representation](phase146-partner.md), the vacuum is cyclic already
+for **one** open window on the full Hilbert space. The same
+positive-frequency uniqueness argument there works on any open
+subinterval. The disjoint window makes the vector separating. Each
+window contains compact real smooth functions with nonzero symplectic
+pairing. Rescale one pair per window to a canonical pair. Disjoint
+supports give two commuting pairs. Regularity of these finite Weyl
+relations in Fock space gives the two oscillator factors with possible
+multiplicity by Stone–von Neumann. Even/odd basis pairs in each
+oscillator supply commuting qubit matrix units in the respective
+local von Neumann algebras.
+
+Choose a vector with a Bell pair on these qubits and any normalized
+remaining factor. Cyclicity lets bounded operators from the first
+window alone approximate that vector acting on the vacuum. Rescale
+each operator to a contraction and condition on success. Its normalized
+output can have Bell projector expectation above 1/2. Every separable
+input stays separable under such a local filter (including limits at
+nonzero success probability), and a product vector has squared overlap
+at most 1/2 with a Bell pair. Contradiction. Thus the original vacuum
+is entangled across these windows. This is the local filtering argument
+behind [Verch and Werner](https://arxiv.org/abs/quant-ph/0403089).
+No finite success rate, feasible implementation, or signalling follows.
+
+This uses a **common global representation** with a cyclic local
+vector, much stronger than having clocks defined separately in local
+representations. It explains where entanglement enters a standard
+modular construction. It assumes the quantum current and state. No
+derivation of those inputs from the geometric signal has been given.
+
+## Which flow moves what?
+
+In x=exp(u) the outer log windows are disjoint bounded positive
+intervals. The vacuum derivative current and the algebra generated by
+both intervals match [Arias et al., sections 5.2.2 and 6](https://arxiv.org/abs/1809.00026).
+Their joint modular Hamiltonian includes nonlocal terms. The algebra
+is smaller than the commutant of the exterior. Independent single-window
+vacuum flows are interval Möbius flows. The common half-line dilation
+instead translates both log windows and does not preserve this fixed
+union. None of these identifications grants a device access to a gap.
+
+For the generated algebra M and vacuum Omega the standard modular
+unitaries on the full Hilbert space preserve M and M' separately.
+They can move a witness in M' within M'. This differs from a unitary
+in M, which fixes it pointwise. With both witness and state transported
+the prediction is invariant. With fixed witness the vacuum expectation
+is stationary. A displaced state need not be stationary under vacuum
+flow. No laboratory implementation of this outer action is presumed.
+[103](phase103-JOIN3c-census-closed.md) still fixes the measured clock
+base for the audited leg-aligned flows even with nonlocal field motion.
+No shared operational spacetime clock follows.
