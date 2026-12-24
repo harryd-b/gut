@@ -38,7 +38,7 @@ def fringe(mean,move):
 
 
 def simulate(name,h=.1,power=0.,mean=1.8,move=0,phase=np.pi,common=0.,
-             beam=0,X=0.,v=0.,core=True,amplitudes=None,observe=None):
+             beam=0,X=0.,v=0.,core=True,amplitudes=None,observe=None,snapshot=None):
     dt = .4*h
     x = h*np.arange(-round(180/h),round(180/h)+1)
     def lap(u):
@@ -96,6 +96,8 @@ def simulate(name,h=.1,power=0.,mean=1.8,move=0,phase=np.pi,common=0.,
     # Fit independent travelling waves only in the no-core controls.
     fit = np.linalg.pinv(np.column_stack((np.exp(1j*ks[0]*xx),np.exp(-1j*ks[1]*xx))))
     for n in range(round(192/dt)+1):
+        if snapshot is not None and n in (0,round(192/dt)):
+            snapshot(n*dt,x,q,p)
         if n%round(.32/dt)==0:
             t = n*dt
             u,r = q[local],p[local]
