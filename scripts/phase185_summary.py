@@ -35,6 +35,20 @@ def summarize(out):
     fig.suptitle('Charged background   /   One impulse at r = 0.4', fontsize=15)
     fig.savefig(out/'arrival.png', dpi=160)
     plt.close(fig)
+    fig, ax = plt.subplots(figsize=(8, 4), constrained_layout=True)
+    for kind, offset, color in [('sine', -.07, '#bf4914'), ('cell', .07, '#067d74')]:
+        for k, group in pairs[pairs.basis == kind].groupby('k'):
+            x = [4, 8, 16, 32].index(k)+offset
+            low, mid, high = group.early.quantile([0, .5, 1])*100
+            ax.vlines(x, low, high, color=color)
+            ax.scatter(x, mid, color=color, label=kind if k == 4 else None)
+    ax.axhline(1, ls='--', color='#142e42', label='1% limit')
+    ax.set(yscale='log', xticks=range(4), xticklabels=['4','8','16','32'],
+           xlabel='Added modes', ylabel='Early response (% of physical peak)',
+           title='Median and range across resolved clocks and disjoint probes')
+    ax.legend(ncol=3, loc='lower right')
+    fig.savefig(out/'leakage.png', dpi=150)
+    plt.close(fig)
 
 
 if __name__ == '__main__':
