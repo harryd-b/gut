@@ -44,7 +44,7 @@ def green(y, h, top):
 
 
 class Space:
-    def __init__(self, sol, index, level, transform=None):
+    def __init__(self, sol, index, level, transform=None, alternate=False):
         left, right, panels, angles, top = grids[index]
         y, h = np.linspace(left, right, panels+1, retstep=True)
         x = np.exp(y)
@@ -60,7 +60,8 @@ class Space:
         self.p = torch.tensor(np.stack([Legendre.basis(i)(mu)*w/2
                                        for i in range(0, top+1, 2)]))
         self.kernel = green(y, h, top)
-        self.centers = np.linspace(-3, 1, 7+2*level)
+        self.centers = (np.linspace(-4, 2, 11+4*level) if alternate
+                        else np.linspace(-3, 1, 7+2*level))
         self.width = .85*(self.centers[1]-self.centers[0])
         z = (y[:, None]-self.centers)/self.width
         radial = np.exp(-z*z/2)
@@ -123,14 +124,17 @@ class Space:
         local = fy**2+ft**2+s2*(gy**2+gt**2+ratio**2)
         i2 = self.h*torch.sum(self.x[:, 0]*(local@self.w))
         rho = (-2/pi)*s2*ratio*(fy*gt-ft*gy)
+        self.density = rho.detach()
         source = (self.p@rho.T)/torch.sqrt(self.x.T)
         field = torch.bmm(self.kernel, source.unsqueeze(2)).squeeze(2)
         terms = self.h*(field*source).sum(dim=1)
         energy = (i2+terms.sum())/2
         with torch.no_grad():
             # Mean squared chord on target, weighted by the reference shell.
-            chord = 4*torch.sin(df/2)**2+4*torch.sin(f)*torch.sin(self.f)*torch.sin(dg/2)**2
-            size = torch.sqrt(torch.clamp(self.h*torch.sum((-self.fy[:, 0]/pi)*(chord@self.w)), min=0))
+            ref, ry = getattr(self, 'reference', (self.f, self.fy))
+            delta = df if ref is self.f else f-ref
+            chord = 4*torch.sin(delta/2)**2+4*torch.sin(f)*torch.sin(ref)*torch.sin(dg/2)**2
+            size = torch.sqrt(torch.clamp(self.h*torch.sum((-ry[:, 0]/pi)*(chord@self.w)), min=0))
             self.stats = [float(a) for a in (self.h*(rho@self.w).sum(),
                           self.h*(rho.abs()@self.w).sum(), terms[1:].sum(), size, i2-terms.sum())]
         return energy
