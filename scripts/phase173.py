@@ -133,6 +133,23 @@ def checks(sol):
     p[:] = 0
     p[:, 1, 0] = 2
     assert np.allclose(evaluate((p, 0*h, 0*e, 0*de), True), 16)
+    # Rank-two S2 patch at its north pole. Only d1 T03 = -d1 T30
+    # survives (up to orientation), giving four ordered curl entries.
+    for a in (.1, .05):
+        p[:] = h[:] = 0
+        p[:, 1, 0] = p[:, 2, 1] = h[:, 1, 1, 0] = a
+        assert np.all(np.linalg.det(p[:, 1:]) == 0)
+        row = evaluate((p, h, 0*e, 0*de))
+        np.testing.assert_allclose(row[:, 6], beta**2*a**4/6, atol=0)
+        assert np.all(row[:, 1] > 0)
+    # Radial projection of the electric term and temporal photon mixing.
+    p, h, e, de = jets(sol, 'unit', y)
+    f = sol.sol(y)[0]
+    x = np.exp(y)
+    _, _, k, H, _, _ = matrices(p, h, e, de)
+    angular = (H[:, 2, 0, 1]+H[:, 3, 0, 2])*np.cos(f)/x
+    np.testing.assert_allclose(angular, -beta*charge(f)*np.sin(2*f)/x**4)
+    np.testing.assert_allclose(-k[:, 1, 0, 3]**2, base.qp(f)**2/x**4)
 
 
 def run(out):
