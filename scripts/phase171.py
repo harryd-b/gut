@@ -73,7 +73,7 @@ def ground(sol, h, R, free, rows):
         var = variance+contract(detector)
         assert abs(var[0]/variance-factor**2) < 1e-8
         # Symplectic squeeze leaves the impulse commutator unchanged.
-        back = (d/w)@s
+        back = (d*b/w)@s
         pulled = (d/w)[:, None]*s
         left = pulled+t*b[:, None]*(b@pulled)[None, :]
         right = b+r*b*(b@b)
