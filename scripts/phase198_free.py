@@ -14,8 +14,8 @@ def predict(data):
     modes,V = eigh(s*P,D)
     assert min(modes)>0
     # a = J * radial amplitude * response * sin(w t) to first order in J.
-    response = -w*np.linalg.solve(s*P-w*w*D,f)
-    check = -w*V@((V.T@f)/(modes-w*w))
+    response = w*np.linalg.solve(s*P-w*w*D,f)
+    check = w*V@((V.T@f)/(modes-w*w))
     np.testing.assert_allclose(response,check,rtol=1e-6,atol=1e-7)
     extra = -.5*w*(F@response)
     return [w,np.sqrt(modes[np.argmin(abs(modes-w*w))]),min(abs(modes/w**2-1)),
@@ -27,7 +27,7 @@ def evolve(data,J,prepared):
     # Terms of order J^2 in the equilibrium position and stiffness are omitted.
     s,K,L,m,b,P,B,C = data
     I,D,f,F = local(data)
-    d,p,g,c = D.item(),s*P.item(),J*f.item(),F.item()
+    d,p,g,c = D.item(),s*P.item(),-J*f.item(),F.item()
     roots = np.roots([B*d,-(C*d+B*p+g*g),C*p])
     w = np.sqrt(roots[np.argmin(abs(roots-C/B))])
     amplitude = -g*w/(p-d*w*w) if prepared else 0.

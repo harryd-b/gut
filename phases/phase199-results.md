@@ -1,5 +1,7 @@
 # Phase 199 | A stationary correlation between breathing and twist
 
+**Correction in Phase 200.** Completing the square at fixed spin reverses the induced response sign in the original version. The tables below use the corrected convention.
+
 [Plan](phase199-plan.md) · [Oscillators](../scripts/phase199.py) · [Field calculation](../scripts/phase199_field.py) · [Checks](../scripts/phase199_verify.py)
 
 **The quadratic ground state carries a cycle current at nonzero imposed
@@ -15,12 +17,12 @@ original charged profile at scale one. Keep only the cycle contribution
 to the dipole, with the total time derivative dropped in a stationary
 state. Introduce a bookkeeping probe $b$ for that operator alone.
 For mass-normalized breathing modes $y_i$ and twist modes $z_j$ the
-velocity coupling is $(Jg_{ij}+bq_{ij})z_j\dot y_i$ summed over pairs.
+velocity coupling is $(-Jg_{ij}+bq_{ij})z_j\dot y_i$ summed over pairs.
 Here $J$ is reduced axial momentum. The matrices $g,q$ are the
 mass-normalized versions of the gyroscopic and cycle coefficients
 $f,F_c$ from Phase 198. No electron magnetic data enter.
 
-Writing $D=Jg+bq$, the quadratic Hamiltonian is
+Writing $D=-Jg+bq$, the quadratic Hamiltonian is
 
 $$
 H=\tfrac12|p_y-Dz|^2+\tfrac12|p_z|^2+
@@ -35,7 +37,7 @@ $w_i/(w_i+\nu_j)$. Thus the mixed derivative gives
 
 $$
 \mathcal C=\lim_{J\to0}\frac{\langle\Delta\mathcal M\rangle}{\hbar_* J}
-=-\frac12\sum_{ij}\frac{g_{ij}q_{ij}}{w_i+\nu_j}.
+=+\frac12\sum_{ij}\frac{g_{ij}q_{ij}}{w_i+\nu_j}.
 $$
 
 Here $\hbar_*=3/(2\alpha)$ follows from dividing the action by
@@ -53,13 +55,13 @@ of the ground energy at reduced $J=10^{-4}$ and probe steps $10^{-4}$.
 
 | Twist functions | Cycle coefficient |
 |---|---:|
-| Single width 0.5 | −0.27026 |
-| Single width 1 | −0.30356 |
-| Single width 2 | −0.25849 |
-| Three | −0.33641 |
-| Five | −0.34076 |
-| Seven | −0.34153 |
-| Nine | −0.34176 |
+| Single width 0.5 | +0.27026 |
+| Single width 1 | +0.30356 |
+| Single width 2 | +0.25849 |
+| Three | +0.33641 |
+| Five | +0.34076 |
+| Seven | +0.34153 |
+| Nine | +0.34176 |
 
 **The small-displacement approximation breaks down at the project's
 coupling.** The formal zero-spin RMS displacement
@@ -114,9 +116,9 @@ below use the same spacing 0.025 and the original charge action.
 
 | Box radius | Cutoff 1 | Cutoff 4 | Cutoff 16 |
 |---|---:|---:|---:|
-| 8 | −2.01 | −7.21 | −12.54 |
-| 16 | −9.21 | −20.32 | −31.36 |
-| 32 | −29.68 | −52.26 | −74.67 |
+| 8 | +2.01 | +7.21 | +12.54 |
+| 16 | +9.21 | +20.32 | +31.36 |
+| 32 | +29.68 | +52.26 | +74.67 |
 
 [Frequency sums](../data/phase199/spectrum.csv) · [Grid refinement](../data/phase199/refinement.csv)
 
@@ -125,7 +127,7 @@ than 0.06%. The highest cutoff 64 fails the 1% refinement test. Both
 sharp and smooth cutoffs show strong domain dependence. At radius 32
 and cutoff 4, multiplying the radial mode at each vertex by the
 diagnostic window $\exp[-(x/2)^4]$ changes the fine-grid result from
-−52.29 to −0.201. This isolates the importance of the exterior. The
++52.29 to +0.201. This isolates the importance of the exterior. The
 window is arbitrary and supplies no replacement prediction.
 
 A reason to suspect the approximation is visible in the tail.

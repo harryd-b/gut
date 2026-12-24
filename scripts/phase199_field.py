@@ -47,11 +47,11 @@ def compute(sol,R,h):
     f0 = dilation@T@trial
     c0 = dilation@C@trial
     g,q = Y.T@T@U,Y.T@C@U
-    contribution = -.5*g*q/(w[:,None]+nu)
+    contribution = .5*g*q/(w[:,None]+nu)
     # Diagnostic only: suppress radial displacements outside the core.
     mask = np.exp(-(x/2)**4)
     masked = Y.T*mask
-    core = -.5*(masked@T@U)*(masked@C@U)/(w[:,None]+nu)
+    core = .5*(masked@T@U)*(masked@C@U)/(w[:,None]+nu)
     rows = []
     for cutoff in [1,2,4,8,16,32,64]:
         smooth = np.exp(-(w/cutoff)**2)@contribution@np.exp(-(nu/cutoff)**2)

@@ -1,5 +1,7 @@
 # Phase 198 | Does a breathing twist sustain magnetism?
 
+**Correction in Phase 200.** Completing the square at fixed spin reverses the induced response sign in the original version. The tables below use the corrected convention.
+
 [Plan](phase198-plan.md) · [Release test](phase198-followup.md) · [Previous fixed-size result](phase197-results.md)
 
 **A closed shape cycle can add a dipole. Its persistence fails the radial
@@ -77,29 +79,29 @@ weight is imposed and its original profile is only rescaled.
 ## Can the equations choose the lag?
 
 Eliminate $\phi$ by subtracting $J\dot\phi$ from the Lagrangian.
-The velocity-linear terms are $J(-k^T\dot a+l^Ta\dot s)$, equivalent
-up to a total derivative to $J f^Ta\dot s$ with $f=k'+l$.
+The velocity-linear terms are $J(k^T\dot a-l^Ta\dot s)$, equivalent
+up to a total derivative to $-J f^Ta\dot s$ with $f=k'+l$.
 At the zero-spin scale minimum $s_0=\sqrt{I_C/I_2}$ write $r=s-s_0$.
 Evaluate $D=A_{aa}-Ikk^T$, $B=3Hs_0/2$, $C=3I_C/(2s_0^3)$ there.
 To first order in spin and linear order in displacements,
 
 $$
-B\ddot r+Cr=-J f^T\dot a,\qquad
-D\ddot a+s_0Pa=J f\dot r .
+B\ddot r+Cr=J f^T\dot a,\qquad
+D\ddot a+s_0Pa=-J f\dot r .
 $$
 
 The coupling exchanges energy and cancels from the time derivative of
 the quadratic energy. At zero spin breathing alone cannot start a twist.
 For nonzero small spin the particular solution for $r=\epsilon\cos w\tau$
 has $a=J\epsilon z\sin w\tau$ with
-$w=\sqrt{C/B}$ and $z=-w(s_0P-w^2D)^{-1}f$ away from degeneracy.
+$w=\sqrt{C/B}$ and $z=w(s_0P-w^2D)^{-1}f$ away from degeneracy.
 This is a quarter-period offset. Free twist modes can be superposed.
 The conservative equations select neither a unique orbit nor an amplitude.
 
 In the [free integration](../data/phase198/evolution.csv), initially
 untwisted data at $J=0.001$ give a 100-period area contribution divided
-by $\epsilon^2$ of -0.002535. Spin reversal reverses the sign. Preparing
-the coupled radial mode gives -0.002515. Open time segments omit the
+by $\epsilon^2$ of +0.002535. Spin reversal reverses the sign. Preparing
+the coupled radial mode gives +0.002515. Open time segments omit the
 endpoint derivative. Energy drift stays below $2\times10^{-10}$.
 These runs solve the displayed linear system, including reciprocal
 coupling, without the order-$J^2$ centrifugal equilibrium corrections.
@@ -110,13 +112,13 @@ $1/(1+(x/d)^2)$ with widths $d$ in powers of two centred on one.
 
 | Allowed widths | Original source | Signed control |
 |---|---:|---:|
-| 0.5 alone | +1.983 | +0.638 |
-| 1 alone | −2.515 | −0.414 |
-| 2 alone | −0.879 | −0.070 |
-| Three | +1.802 | +0.449 |
-| Five | −0.014 | +0.214 |
-| Seven | −0.476 | +0.139 |
-| Nine | −0.715 | +0.097 |
+| 0.5 alone | −1.983 | −0.638 |
+| 1 alone | +2.515 | +0.414 |
+| 2 alone | +0.879 | +0.070 |
+| Three | −1.802 | −0.449 |
+| Five | +0.014 | −0.214 |
+| Seven | +0.476 | −0.139 |
+| Nine | +0.715 | −0.097 |
 
 The primary trial passes the 0.1% grid test. The choice of allowed
 twists changes the sign. These numbers cannot be used as a converged

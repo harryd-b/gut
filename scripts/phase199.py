@@ -30,9 +30,9 @@ def test(widths):
     w,nu = np.sqrt(C/B),np.sqrt(eig)
     freq = np.r_[w,nu]
     g,q = U.T@f/np.sqrt(B),U.T@F/np.sqrt(B)
-    limit = -.5*np.sum(g*q/(w+nu))
+    limit = .5*np.sum(g*q/(w+nu))
     def value(j,b=0):
-        return vacuum(freq,j*g+b*q,q)
+        return vacuum(freq,-j*g+b*q,q)
     j,h = .0001,.0001
     corr = value(j)[1]
     derivative = (value(j,-h)[0]-value(j,h)[0])/(2*h)
