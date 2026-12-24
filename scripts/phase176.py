@@ -7,9 +7,11 @@ from scipy.integrate import simpson, cumulative_simpson
 from phase168 import profile, base
 
 
-def potentials(x, fv):
+def potentials(x, fv, radial=False):
     f, v = fv
     s = np.sin(f)
+    if radial:
+        return (-4*s*s/x**2+(base.qp(f)**2-2*base.charge(f)*np.sin(2*f)/np.pi)/x**4,0*x)
     b = -2*s*v/(np.pi*x*x)
     delta = (-2*s*s-v*v)/x**2 - np.sin(2*f)*base.charge(f)/(np.pi*x**4)
     return delta,b
@@ -40,9 +42,9 @@ def march(x, k, coeff, u, v):
     return last[-1], sum(a*u for a,u in zip([3,-16,36,-48,25],last))/(12*h)
 
 
-def regular(sol, k, radius, h, free=False):
+def regular(sol, k, radius, h, free=False, radial=False):
     x = np.linspace(h,radius,round(radius/h))
-    delta,b = potentials(x,sol.sol(np.log(x)))
+    delta,b = potentials(x,sol.sol(np.log(x)),radial)
     if free:
         delta,b = 0*delta,0*b
     q = -k[:,None,None]**2*np.eye(2)
