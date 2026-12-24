@@ -9,7 +9,8 @@ from phase182_targets import alpha,age,electron,h
 def run(out,fine):
     tag = 'fine' if fine else 'coarse'
     out.mkdir(exist_ok=True,parents=True)
-    data = np.genfromtxt(out.parent/'phase182'/('live_'+tag+'.csv'),names=True,delimiter=',')
+    source = Path(__file__).resolve().parents[1]/'data'/'phase182'
+    data = np.genfromtxt(source/('live_'+tag+'.csv'),names=True,delimiter=',')
     steps = [i/1000 for i in list(range(0,401,25))+list(range(401,411))]
     steps += [i/10000 for i in range(4102,4171,2)]
     steps += [i/100000 for i in range(41705,41781,5)]

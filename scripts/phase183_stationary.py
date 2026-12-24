@@ -8,6 +8,7 @@ from phase171 import profile, potential, base
 
 
 def run(out):
+    out.mkdir(exist_ok=True,parents=True)
     sol = profile()
     rows = []
     def V(x):
