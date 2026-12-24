@@ -38,7 +38,7 @@ def fringe(mean,move):
 
 
 def simulate(name,h=.1,power=0.,mean=1.8,move=0,phase=np.pi,common=0.,
-             beam=0,X=0.,v=0.,core=True):
+             beam=0,X=0.,v=0.,core=True,amplitudes=None,observe=None):
     dt = .4*h
     x = h*np.arange(-round(180/h),round(180/h)+1)
     def lap(u):
@@ -65,7 +65,8 @@ def simulate(name,h=.1,power=0.,mean=1.8,move=0,phase=np.pi,common=0.,
         w = mean+s*.06*move
         k = np.sqrt(w*w-1)
         ks.append(k)
-        if not power or (beam and s!=beam):
+        fixed = None if amplitudes is None else amplitudes[len(scales)]
+        if (fixed is None and (not power or (beam and s!=beam))) or fixed==0:
             scales.append(0.)
             continue
         r = -s*x
@@ -80,8 +81,11 @@ def simulate(name,h=.1,power=0.,mean=1.8,move=0,phase=np.pi,common=0.,
         arg = s*k*x+w*START+common+s*phase/2
         f = env*np.cos(arg)
         g = w*env*np.sin(arg)+(k/w)*deriv*np.cos(arg)
-        amp = brentq(lambda A:energy(A*f,A*g)-target,0,.2)
-        assert abs(energy(amp*f,amp*g)-target)<1e-10
+        if fixed is None:
+            amp = brentq(lambda A:energy(A*f,A*g)-target,0,.2)
+            assert abs(energy(amp*f,amp*g)-target)<1e-10
+        else:
+            amp = fixed
         q += amp*f
         p += amp*g
         scales.append(amp)
@@ -95,6 +99,8 @@ def simulate(name,h=.1,power=0.,mean=1.8,move=0,phase=np.pi,common=0.,
         if n%round(.32/dt)==0:
             t = n*dt
             u,r = q[local],p[local]
+            if observe is not None:
+                observe(t,xx,u,r)
             rho = .5*(r*r+np.gradient(u,h,edge_order=2)**2)+2*np.sin(u/2)**2
             y = np.tan(u/4)
             osc = r*(1+y*y)/(4*ETA)+1j*W*y/ETA
