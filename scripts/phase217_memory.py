@@ -58,7 +58,7 @@ def correlations(root,out):
             K = -log_state(sigma)
             partial = sigma.reshape(2,2,2,2).transpose(0,3,2,1).reshape(4,4)
             assert (np.linalg.eigvalsh(partial)[0]<0)==bool(mix)
-            for W in sorted({-1,0,1,2,d}):
+            for W in sorted({-1,0,1,2,3,d}):
                 # Two opposite records have sites 0, a and 0, -a.
                 phase = np.exp(2j*np.pi*W*a*a/d)
                 V = np.kron(np.diag([1.,phase]),np.eye(2))
