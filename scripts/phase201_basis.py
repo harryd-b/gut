@@ -57,6 +57,7 @@ class Box:
         t,Z = eigh(K,M,driver='gvd')
         if k==1:
             assert abs((x*S)@M@Z[:,0])*np.sqrt(h/self.I)>.95
+            self.orientation = np.sqrt(t[0]),abs((x*S)@M@Z[:,0])/np.sqrt(h*self.I)
             t,Z = t[1:],Z[:,1:]
         assert t.min()>0
         return np.sqrt(t),Z/(x[:,None]*np.sqrt(h))

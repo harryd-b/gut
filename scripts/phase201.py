@@ -8,7 +8,7 @@ from phase201_basis import Box,rotation,low,harmonic,wt,mu,sn,kernel
 cuts = np.array([.5,1.,2.,4.,8.])
 
 
-def direct(o,j,modes,axial=False):
+def direct(o,j,modes,axial=False,probes=None):
     x,S,C,h,p,rho = o.x,o.S,o.C,o.h,o.p,o.rho
     Y,B = harmonic(j)
     L = np.sqrt(j*(j+1))
@@ -42,10 +42,12 @@ def direct(o,j,modes,axial=False):
                  -k*(k+1)*(u*((G/np.outer(x,x))@u)).sum(axis=0)))
     dm = h*((x*x)@angular-2*x@radial)
     di = h*(ir+2*o.A@angular-2*o.Ax@radial)
+    if probes is not None:
+        return di,[h*(g@angular-dg@radial) for g,dg in probes]
     return np.exp(-2*(w[None,:]/cuts[:,None])**2)/(2*w)@np.array([di,dm]).T
 
 
-def pair(o,j,k,polar,axial):
+def pair(o,j,k,polar,axial,probes=None):
     w,a,b = polar
     nu,z = axial
     x,h,S,C,rho = o.x,o.h,o.S,o.C,o.rho
@@ -61,6 +63,8 @@ def pair(o,j,k,polar,axial):
     T += move(o.A,o.Ax)/S[:,None]
     T -= h*alpha*(rho/S)[:,None]*(D.T@u+L*(G@v))
     T = h*T.T@z
+    if probes is not None:
+        return T,[h*move(g,dg).T@(z/S[:,None]) for g,dg in probes]
     Q = h*move(x*x,2*x).T@(z/S[:,None])
     den = 2*(w[:,None]+nu)
     return np.array([[np.exp(-(w/c)**2)@v0@np.exp(-(nu/c)**2)
