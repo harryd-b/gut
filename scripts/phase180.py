@@ -50,7 +50,7 @@ def prepare(sol,fine):
     return match,start,R
 
 
-def reconstruct(sol,seed,setup,fine):
+def reconstruct(sol,seed,setup,fine,diagnostic=None):
     match,start,R = setup
     ref = np.linalg.norm(match(seed),axis=0)
     def fun(pair):
@@ -101,6 +101,8 @@ def reconstruct(sol,seed,setup,fine):
            median,peak,E[at(.6)],E[at(1)],*frac(6),*frac(8),len(turns)]
     print(*row,flush=True)
     assert balance<1e-4 and min(energy)>-1e-7*unit
+    if diagnostic:
+        diagnostic(fine,k,x,state,X,M,q,W,a,unit)
     return row,np.column_stack([x,ds*energy/unit,E,F[:,:2].sum(1),F[:,2],optical,
                                *(norm.T/unit)])
 
