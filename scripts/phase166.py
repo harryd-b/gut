@@ -48,15 +48,19 @@ def coefficients(sol, y):
     return x, f, v, s, p, S, W
 
 
-def translation(sol, count):
-    y = np.linspace(-14, 11, count)
+def translation(sol, count, left):
+    y = np.linspace(left, 11, count)
     x, f, v, s, p, S, W = coefficients(sol, y)
     a, b = v/x, 1/x
     ay = (S-2*v)/x
     local = simpson(x*(ay**2+(2+W)*a*a+2*s*s*b*b-4*S*a*b), x=y)
     coulomb = simpson((p*a)**2/x, x=y)
-    print('translation', count, local, coulomb, local+coulomb, max(abs(S/s)))
-    return [count, local, coulomb, local+coulomb, max(abs(S/s))]
+    # F=pi-k x+O(x^3) gives -2 k^2 in the local dx integrand.
+    missing = -2*a[0]**2*x[0]
+    residual = local+coulomb+missing
+    print('translation', count, left, local+coulomb, missing, residual)
+    assert abs(residual) < 1e-7
+    return [count, left, local, coulomb, local+coulomb, missing, residual, max(abs(S/s))]
 
 
 def levels(sol, left, right, h, wall, ell):
@@ -80,8 +84,9 @@ def run(out):
     out.mkdir(exist_ok=True, parents=True)
     bounds(out)
     sol = profile()
-    tests = [translation(sol, n) for n in (5001, 10001, 20001)]
-    model.save(out, 'translation', 'points local coulomb residual max_ratio', tests)
+    tests = [translation(sol, n, left) for n in (5001, 10001, 20001)
+             for left in (-10, -12, -14)]
+    model.save(out, 'translation', 'points left local coulomb raw inner_tail corrected max_ratio', tests)
     rows = []
     for left, right in [(-8, 6), (-12, 10)]:
         for h in (.04, .02, .01):
