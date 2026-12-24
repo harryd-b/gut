@@ -26,7 +26,12 @@ def windows(z, order):
     def cap(nu):
         return eval_legendre(nu, 1-2*z)
     nearest = brentq(cap, 0., .5) if cap(.5) < 0 else .5
-    half = brentq(lambda s: corr(s)-.5, 0., 2.)
+    stop = 2.
+    while corr(stop) > .5:
+        stop *= 2
+        if stop > 8:
+            raise ValueError('Unresolved half-return time')
+    half = brentq(lambda s: corr(s)-.5, 0., stop)
     times = np.linspace(0, 2, 201)
     returns = np.array([corr(s) for s in times])
     assert np.min(returns) > -1e-8 and np.max(np.diff(returns)) < 1e-8
@@ -67,8 +72,8 @@ def run(out):
     shapes += [(str(z), z) for z in (.01, .1, .5, .9, .99, .9999, .99999999)]
     rows, curves = [], []
     for label, z in shapes:
-        coarse, c = windows(z, 48)
-        fine, f = windows(z, 96)
+        coarse, c = windows(z, 96)
+        fine, f = windows(z, 192)
         err = max(abs(c-f))
         print(label, *fine, 'refinement', err)
         assert err < 1e-7 and abs(coarse[5]-fine[5]) < 1e-7
