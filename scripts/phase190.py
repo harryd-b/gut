@@ -37,12 +37,12 @@ def neutral(out):
     save(out,'centre','amplitude k omega drift vx vy vz',rows)
 
 
-def packet(x,h):
+def packet(x,h,width,carrier):
     # Apply (-d/dx+tanh x) to an exact positive-frequency free packet.
     k = 2*np.pi*np.fft.fftfreq(len(x),h)
     w = np.hypot(1,k)
     z = x+20
-    f = np.fft.fft(np.exp(-.5*(z/4)**2+1.5j*z))/(-1-1j*k)
+    f = np.fft.fft(np.exp(-.5*(z/width)**2+1j*carrier*z))/(-1-1j*k)
     def lift(a):
         return (np.tanh(x)*np.fft.ifft(a)-np.fft.ifft(1j*k*a)).real
     def linear(t):
@@ -51,12 +51,12 @@ def packet(x,h):
     return lift(f), lift(-1j*w*f), linear
 
 
-def simulate(h,eps,kind):
+def simulate(h,eps,kind,width=4.,carrier=1.5):
     dt = .4*h
     x = h*np.arange(-round(96/h),round(96/h))
     K = 4*np.arctan(np.exp(x))
     zero = 2/np.cosh(x)
-    f,g,linear = packet(x,h)
+    f,g,linear = packet(x,h,width,carrier)
     if kind=='width':
         q,p = 4*np.arctan(np.exp(x/1.1)),np.zeros_like(x)
     else:
