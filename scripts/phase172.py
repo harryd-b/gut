@@ -45,6 +45,10 @@ def continuum(sol, out):
             A = (simpson(x*a, x=y)-4*k*k*x[0])/(4*pi)
             B = (simpson(x*b, x=y)+20*k**4*x[0]/(3*pi**2))/(4*pi)
             i2, ic = base.energies(y, (f, v))
+            if name == 'trial':
+                # The analytic profile falls as 2/x, unlike the 161 solution.
+                i2 += 12/x[-1]-2*x[-1]*f[-1]**2
+                assert abs(i2-3*pi) < 1e-9 and abs(ic-5/(2*pi)) < 1e-9
             rows.append([name, left, A, B, i2, ic, 8*B, B*(.8**3+1.25**3-.8-1.25)])
             if name == 'unit':
                 constants = A, B, i2, ic
@@ -81,7 +85,7 @@ def trace(sol, out):
     for wall in (8., 12.):
         previous = {}
         prior = None
-        for h in (.04, .02, .01, .005):
+        for h in (.04, .02, .01, .005, .0025, .00125):
             x = h*np.arange(1, round(wall/h))
             _, free = frequencies(x, 0., h)
             vals, logs = [], []
