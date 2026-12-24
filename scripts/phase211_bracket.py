@@ -32,6 +32,13 @@ def evaluate(x,w,h,a,b,axis):
     current = np.sum(B*dU,axis=-1)
     assert np.max(abs(current-rho)) < 1e-10
     assert np.max(abs(np.sum(B*U,axis=-1))) < 1e-10
+    # The relevant diagonal cofactor is the squared transverse area.
+    # Project out finite-difference components normal to the unit sphere.
+    tangent = D-U[...,None]*np.sum(D*U[...,None],axis=-2,keepdims=True)
+    other = [j for j in range(3) if j!=axis]
+    E = tangent[...,other]
+    area2 = np.linalg.det(E.swapaxes(-1,-2) @ E)
+    assert np.max(abs(np.sum(B*B,axis=-1)-area2/(2*np.pi**2)**2)) < 1e-10
     return (rho,current,np.sum(w*rho),np.sum(w*np.sum(B*B,axis=-1)),
             np.sum(w*np.sum(dU*dU,axis=-1)))
 
