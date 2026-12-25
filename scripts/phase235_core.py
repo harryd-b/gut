@@ -110,4 +110,3 @@ class Core:
         E,_,info=self.energy(G,gap,flux)
         radius=np.interp(.5,1-degree(G).sum(axis=1),self.nodes)
         return G,np.array([E,radius,*info])
-
