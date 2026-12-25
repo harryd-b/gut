@@ -25,7 +25,7 @@ class Box:
         theta=T.cat([coords,2*coords],1)*(2*np.pi/L)
         self.basis=T.cat([theta.cos(),theta.sin()],1)/L**2
 
-    def current(self,u):
+    def current(self,u,split=False):
         # Same two antipodes and triangulation as phase 237.
         a,b,c,d=u.double()[:,self.faces].unbind(2)
         x,y,z,w=[v[...,1:] for v in (a,b,c,d)]
@@ -41,7 +41,8 @@ class Box:
         minus=reduce(val*(det*h<0))
         def div(field):
             return sum(field[:,self.forward[:,m],m]-field[:,:,m] for m in range(4))
-        return (plus+minus)/2,(div(plus)==0).all(1)&(div(minus)==0).all(1)
+        field=T.stack([plus,minus],-1) if split else (plus+minus)/2
+        return field,(div(plus)==0).all(1)&(div(minus)==0).all(1)
 
     def update(self,u,beta):
         v=u.clone()
@@ -80,11 +81,11 @@ class Box:
             v=norm(v)
             rot=x-2*dot(x,v)*v
             rot[:,:,3]*=-1  # orientation preserving
-            j,ok=self.current(rot)
+            j,ok=self.current(rot,split=True)
             checks.append(ok)
-            modes.append(self.basis.T@j)
+            modes.append(self.basis.T@j.flatten(2))
         assert T.stack(checks).all()
-        f=T.stack(modes,1).reshape(B,poles,2,2,4,4)
+        f=T.stack(modes,1).reshape(B,poles,2,2,4,4,2)
         return f.cpu().numpy()
 
     def run(self,beta,seed,warm,n,poles=0):
@@ -127,4 +128,4 @@ if __name__=='__main__' and sys.argv[1]=='run':
         seed=23810+L
         box=Box(L)
         a,m=box.run(beta,seed,48,64,32)
-        np.savez_compressed(OUT/f'L{L}.npz',obs=a,modes=m,beta=beta,seed=seed)
+        np.savez_compressed(OUT/f'split{L}.npz',obs=a,modes=m,beta=beta,seed=seed)
