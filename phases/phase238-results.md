@@ -92,9 +92,9 @@ can affect the analytic term proportional to momentum squared.
 ## Next test and reproduction
 
 Separate the local term from correlations at nonzero physical separation.
-At matched H, measure the current correlator in position space and the
-difference R(n=2)-R(n=1) with paired errors. An additive constant in R
-drops out of that difference. A surviving nonlocal response would motivate
+At matched H the
+difference R(n=2)-R(n=1) with paired chain errors in millionths was -0.007 +/- 0.102, 0.088 +/- 0.177 and 0.109 +/- 0.523 respectively. All are consistent with zero. An additive constant in R
+drops out of that difference. Next measure the position-space correlator. A surviving nonlocal response would motivate
 a source derivation. It would still leave the absolute constant to fix.
 
 Run python -B scripts/phase238_summary.py with NumPy to regenerate

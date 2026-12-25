@@ -45,6 +45,10 @@ def run():
                 c,d=stats(transverse(cross))
                 if count==32:
                     print(n,p,q,a,b,c,d)
+                    if n==1:
+                        first=transverse(cross)
+                    else:
+                        print('R2-R1 and SE',stats(transverse(cross)-first))
                 rows.append([group,L,beta,n,count,*v,e[2],h[:,:4].mean(),h[:,4:].mean(),rho,
                              p,q,a,b,transverse(naive).mean(),c,d,single[...,diag].mean()])
     with (OUT/'results.csv').open('w',newline='') as stream:
