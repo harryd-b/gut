@@ -9,7 +9,7 @@ from phase184_modular import clock
 OUT=Path(__file__).resolve().parents[1]/'data'/'phase245'
 
 
-def measure(width,d,cut,step):
+def probes(width,d,cut,step):
     # Dimensionless k = physical wave number times support radius.
     k=(np.arange(round(cut/step))+.5)*step
     w=k**2*(spherical_jn(6,k)/k**6)**2
@@ -32,6 +32,11 @@ def measure(width,d,cut,step):
     freq=np.sqrt(-np.diag(local@local)[:2])
     rms=np.sqrt(np.diag(matrix(2))[:2])
     conversion=rms/freq
+    return X,Y,G,local,h,conversion
+
+
+def measure(width,d,cut,step):
+    X,Y,G,local,h,conversion=probes(width,d,cut,step)
     # Difference between a +1 left excitation and no left excitation.
     # A translated unit right bump projects onto mode 3 with slope h.
     assert G[3,0]==0
