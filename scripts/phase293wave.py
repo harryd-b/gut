@@ -33,7 +33,7 @@ def mode(l,h,R):
     assert w.imag<0 and np.linalg.norm(pole(sol.x))<1e-7
     return r,b,q,V,j,d,Z,w,pole(sol.x,True),z.gamma
 
-def evolve(job):
+def evolve(job,pair=None):
     l,i,z,a,n,h,dt,R=job
     r,b,q,V,j,d,Z,w,psi,gamma=mode(l,h,R)
     M=round(.05/dt)
@@ -67,6 +67,7 @@ def evolve(job):
     meta=dict(ell=l,seed=names[i] if a else 'static',onlyZ=z,amp=a,n=n,h=h,dt=dt,R=R)
     rows=[]
     def record(t,C):
+        if pair is not None:pair.record(t,C,u,p,d,E)
         inner=np.vdot(ref,u[:d])
         overlap=abs(inner)**2/(np.vdot(ref,ref).real*np.vdot(u[:d],u[:d]).real)
         rows.append(dict(**meta,t=t,clock=np.sqrt(C[0,j]*C[1,j]/V[j])-1,
@@ -77,7 +78,14 @@ def evolve(job):
     for t in range(1,2001):
         D=coeff(t)
         step=(D-C)/M
+        if pair is not None:
+            rising=C[0,j]*C[1,j]<V[j]<=D[0,j]*D[1,j]
+            if rising:
+                alpha=(V[j]-C[0,j]*C[1,j])/(D[0,j]*D[1,j]-C[0,j]*C[1,j])
+                hit=round(M*alpha)
+                if hit==0:pair.cross((t-1)*.05,C,u,p,d,E,energy(C),flux)
         stepCut=step[:,:d]
+        if pair is not None:pair.workstep(stepCut,u,p,.5)
         work+=.5*np.sum(stepCut*norm())
         for s in range(M):
             B,W,G=C+(s+.5)*step
@@ -91,10 +99,15 @@ def evolve(job):
             assert info==0
             v=(y-u)/mid
             cut=G[d]*(y[d]-y[d-1])
+            if pair is not None:pair.flux-=dt*v[d-1]*cut
             flux-=dt*(v[d-1].conjugate()*cut).real
             spin+=dt*(y[d-1].conjugate()*cut).imag
             u=2*y-u
             p=2*v/B-p
+            if pair is not None and rising and s+1==hit:
+                at=C+hit*step
+                pair.cross((t-1)*.05+hit*dt,at,u,p,d,E,energy(at),flux)
+            if pair is not None:pair.workstep(stepCut,u,p,.5 if s==M-1 else 1)
             work+=(.5 if s==M-1 else 1)*np.sum(stepCut*norm())
         C=D
         if t%2==0:record(t*.05,C)
