@@ -3,12 +3,15 @@
 const fs=require('node:fs')
 const scan=Number(process.argv[8])||0, share=scan?scan/100:.25
 const ring=['pulseZ','pulseF'].includes(process.argv[7])
-const dir=ring?'data/phase288/':scan?'data/phase286/':'data/phase285/'
+const cycle=process.argv[7]==='cycle'
+const dir=cycle?'data/phase289/':ring?'data/phase288/':scan?'data/phase286/':'data/phase285/'
 const [n,eps,end,raw=0,steps=2]=process.argv.slice(2).map(Number)
 const kind=process.argv[7]||''
 const alt=process.argv[8]==='alt'
 const seedPath=ring?dir+'seed'+n+'_'+scan+'.json':scan && scan!==25 ? dir+'seed'+n+'_'+scan+'.json':'data/phase285/seed'+n+kind+'.json'
-const [ef,ez,F,Z,fa,za,grid]=JSON.parse(fs.readFileSync(seedPath))
+const initial=JSON.parse(fs.readFileSync(seedPath))
+const [ef,ez,F,Z,fa,za,grid]=cycle?[null,null,initial.F,initial.Z,initial.F,initial.Z,initial.grid]:initial
+const [phase,fast,offset]=process.argv.slice(9).map(Number)
 const L=grid.length, len=L+2, tot=4*len, dt=1/(steps*n), k=.19,w=1-share,pi=Math.PI
 const vec=()=>new Float64Array(len), state=()=>new Float64Array(tot)
 const r=vec(),J=vec(),Jx=vec(),a=vec(),X=vec(),T=vec(),U=vec(),S=vec(),Q=vec()
@@ -92,16 +95,29 @@ function rhs(y,out){
 }
 if(!raw){rhs(Y,d);bias.set(d)}
 for(let i=1;i<L-1;i++){
-  if(ring)Y[(kind==='pulseZ'?len:0)+i]+=eps*ef[i-1]
+  if(cycle){
+    for(const [mode,amp,angle] of [[initial.low,eps,phase*pi/4],[initial.high,fast,offset*pi/4]]){
+      for(let j=0;j<4;j++)Y[j*len+i]+=amp*(mode.real[j][i-1]*Math.cos(angle)-mode.imag[j][i-1]*Math.sin(angle))
+    }
+  }else if(ring)Y[(kind==='pulseZ'?len:0)+i]+=eps*ef[i-1]
   else {Y[i]+=eps*ef[i-1];Y[len+i]+=eps*ez[i-1]}
 }
 const file=dir+[n,eps,raw,steps].join('_')+kind+(alt?'alt':'')+(scan||'')+'.csv'
-const taps=scan?(ring?[.5,1,2,4,8]:[2,4,8,16,32]).map(R=>r.findIndex(x=>x>R)-1):[]
+const taps=scan?(cycle?[.5,1,2,4,8,16]:ring?[.5,1,2,4,8]:[2,4,8,16,32]).map(R=>r.findIndex(x=>x>R)-1):[]
 const samples=[]
 let csv='t,center,minN,rmin,half,coreF,dA,dB,mass,m4,flux,degree,q4,probe\n'
 if(alt)csv=csv.trim()+',maxDeltaC\n'
 if(ring)csv=csv.trim()+',F05,Z05,F1,Z1,F2,Z2,F4,Z4,F8,Z8\n'
 function record(t){
+  if(cycle){
+    samples.push(t,X[L]+share/r[L],minN,Math.exp(-a[L]),Y[core]-F[core-1])
+    for(const j of taps){
+      const c=-2*N[j]*r[j]**2
+      samples.push(Y[j]-F[j-1],Y[len+j]-Z[j-1])
+      if(r[j]>6)samples.push(b[j]*Y[2*len+j],c*fx[j],b[j]*Y[3*len+j],c*w*(zx[j]+2*Y[len+j]/r[j]))
+    }
+    return
+  }
   let da=0,db=0,half=NaN
   for(let i=1;i<=probe;i++){
     const f=Y[i],z=Y[i+len]
@@ -134,7 +150,7 @@ function record(t){
 for(let m=0;m<=end*n*steps;m++){
   rhs(Y,d)
   if(!Number.isFinite(minN+A[1]+X[L]))throw Error('nonfinite at '+m*dt)
-  if(m%(n*steps/20)===0 || minN<.01)record(m*dt)
+  if(m%(n*steps/(cycle?5:20))===0 || minN<.01)record(m*dt)
   if(minN<.01 || m===end*n*steps)break
   sum.set(d)
   for(let s=1;s<=3;s++){
@@ -144,6 +160,12 @@ for(let m=0;m<=end*n*steps;m++){
     for(let i=0;i<tot;i++)sum[i]+=(s===3?1:2)*d[i]
   }
   for(let i=0;i<tot;i++)Y[i]+=dt/6*sum[i]
+}
+if(cycle){
+  const name=dir+[n,scan,eps,phase,fast,offset].join('_')+'.f64.gz'
+  fs.writeFileSync(name,require('node:zlib').gzipSync(Buffer.from(Float64Array.from(samples).buffer)))
+  console.log(name,minN)
+  process.exit(0)
 }
 fs.writeFileSync(file,csv)
 if(scan&&!ring)fs.writeFileSync(file.replace('.csv','.f64.gz'),require('node:zlib').gzipSync(Buffer.from(Float64Array.from(samples).buffer)))
