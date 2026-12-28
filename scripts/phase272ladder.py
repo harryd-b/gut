@@ -31,7 +31,10 @@ def ladder_blocks(L,theta=np.pi/4):
     ids=np.arange(n,dtype=np.int32)
     # Both involutions reverse plaquette signs. The vacuum is even under
     # both and the two probes are odd under both.
-    def matrices(m,parity,g):
+    def matrices(m,parity,g,leg_parity=None):
+        # parity denotes charge conjugation. The older probes have equal
+        # leg and charge parities. A symmetric longitudinal wave does not.
+        lp=parity if leg_parity is None else leg_parity
         q=2*np.pi*m/L
         dtype=complex if m else float
         rep=np.full((len(spins),n),n*len(spins),dtype=np.int32)
@@ -39,11 +42,11 @@ def ladder_blocks(L,theta=np.pi/4):
         a=ids
         for j in range(L):
             phase=np.exp(-1j*q*j) if m else 1.
-            for b,flip in [(a,0),(leg[a],1),(charge[a],1),(leg[charge[a]],0)]:
+            for b,flip,character in [(a,0,1),(leg[a],1,lp),(charge[a],1,parity),(leg[charge[a]],0,lp*parity)]:
                 for s in spins:
                     t=((s<<j)|(s>>(L-j)))%len(spins)
                     code=t*n+b
-                    v=phase*(parity*(-1)**s.bit_count() if flip else 1)
+                    v=phase*character*((-1)**s.bit_count() if flip else 1)
                     u=rep[s]
                     less=code<u
                     amp[s,less]=0
