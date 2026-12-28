@@ -1,11 +1,14 @@
 // Polar areal evolution. Run from repo root after phase285seed.py.
 'use strict'
-const fs=require('node:fs'), dir='data/phase285/'
+const fs=require('node:fs')
+const scan=Number(process.argv[8])||0, share=scan?scan/100:.25
+const dir=scan?'data/phase286/':'data/phase285/'
 const [n,eps,end,raw=0,steps=2]=process.argv.slice(2).map(Number)
 const kind=process.argv[7]||''
 const alt=process.argv[8]==='alt'
-const [ef,ez,F,Z,fa,za,grid]=JSON.parse(fs.readFileSync(dir+'seed'+n+kind+'.json'))
-const L=grid.length, len=L+2, tot=4*len, dt=1/(steps*n), k=.19,w=.75,pi=Math.PI
+const seedPath=scan && scan!==25 ? dir+'seed'+n+'_'+scan+'.json':'data/phase285/seed'+n+kind+'.json'
+const [ef,ez,F,Z,fa,za,grid]=JSON.parse(fs.readFileSync(seedPath))
+const L=grid.length, len=L+2, tot=4*len, dt=1/(steps*n), k=.19,w=1-share,pi=Math.PI
 const vec=()=>new Float64Array(len), state=()=>new Float64Array(tot)
 const r=vec(),J=vec(),Jx=vec(),a=vec(),X=vec(),T=vec(),U=vec(),S=vec(),Q=vec()
 const fx=vec(),zx=vec(),A=vec(),N=vec(),b=vec()
@@ -60,7 +63,7 @@ function rhs(y,out){
     const h=zx[i]=i===L?0:n*((i===1? -z:y[j-2])-8*y[j-1]+8*y[j+1]-y[j+2])/(12*J[i])
     Q[i]=q
     T[i]=rr*(g*g+p*p+w*((h+2*z/R)**2+v*v))
-    U[i]=2*sf*sf+(.25*q*q+w*(q+rr*z)**2)/rr
+    U[i]=2*sf*sf+(share*q*q+w*(q+rr*z)**2)/rr
     S[i]=sn-2*sf*sf/pi*(q/rr+w*z)
     a[i]=k*T[i]*J[i]/R
   }
@@ -88,7 +91,9 @@ function rhs(y,out){
 }
 if(!raw){rhs(Y,d);bias.set(d)}
 for(let i=1;i<L-1;i++){Y[i]+=eps*ef[i-1];Y[len+i]+=eps*ez[i-1]}
-const file=dir+[n,eps,raw,steps].join('_')+kind+(alt?'alt':'')+'.csv'
+const file=dir+[n,eps,raw,steps].join('_')+kind+(alt?'alt':'')+(scan||'')+'.csv'
+const taps=scan?[2,4,8,16,32].map(R=>r.findIndex(x=>x>R)-1):[]
+const samples=[]
 let csv='t,center,minN,rmin,half,coreF,dA,dB,mass,m4,flux,degree,q4,probe\n'
 if(alt)csv=csv.trim()+',maxDeltaC\n'
 function record(t){
@@ -103,7 +108,13 @@ function record(t){
   const i=probe
   const flux=-2*b[i]*N[i]*r[i]**2*(fx[i]*Y[i+2*len]+w*(zx[i]+2*Y[i+len]/r[i])*Y[i+3*len])
   const row=[t,Math.exp(-a[L]),minN,r[imin],half,Y[core]-F[core-1],Math.sqrt(da),Math.sqrt(db),
-    X[L]+.25/r[L],X[i]/A[i],flux,Q[L],Q[i],r[i]]
+    X[L]+share/r[L],X[i]/A[i],flux,Q[L],Q[i],r[i]]
+  for(const j of taps){
+    // Each signed flux is the product of a time derivative and its conjugate stress.
+    const c=-2*N[j]*r[j]**2
+    samples.push(r[j],X[j]/A[j],b[j]*Y[2*len+j],c*fx[j],
+                 b[j]*Y[3*len+j],c*w*(zx[j]+2*Y[len+j]/r[j]))
+  }
   if(alt){
     const check=vec()
     for(let j=1;j<=L;j++)check[j]=A[j]*(T[j]+U[j])*J[j]
@@ -129,4 +140,5 @@ for(let m=0;m<=end*n*steps;m++){
   for(let i=0;i<tot;i++)Y[i]+=dt/6*sum[i]
 }
 fs.writeFileSync(file,csv)
+if(scan)fs.writeFileSync(file.replace('.csv','.f64.gz'),require('node:zlib').gzipSync(Buffer.from(Float64Array.from(samples).buffer)))
 console.log(file,csv.trim().split('\n').at(-1))
