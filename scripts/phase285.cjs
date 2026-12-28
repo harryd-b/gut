@@ -3,8 +3,9 @@
 const fs=require('node:fs')
 const scan=Number(process.argv[8])||0, share=scan?scan/100:.25
 const ring=['pulseZ','pulseF'].includes(process.argv[7])
-const cycle=process.argv[7]==='cycle'
-const dir=cycle?'data/phase289/':ring?'data/phase288/':scan?'data/phase286/':'data/phase285/'
+const farField=process.argv[7]==='farField'
+const cycle=process.argv[7]==='cycle'||farField
+const dir=farField?'data/phase290/':cycle?'data/phase289/':ring?'data/phase288/':scan?'data/phase286/':'data/phase285/'
 const [n,eps,end,raw=0,steps=2]=process.argv.slice(2).map(Number)
 const kind=process.argv[7]||''
 const alt=process.argv[8]==='alt'
@@ -94,6 +95,7 @@ function rhs(y,out){
   }
 }
 if(!raw){rhs(Y,d);bias.set(d)}
+const equilibriumMass=X[L]
 for(let i=1;i<L-1;i++){
   if(cycle){
     for(const [mode,amp,angle] of [[initial.low,eps,phase*pi/4],[initial.high,fast,offset*pi/4]]){
@@ -103,12 +105,20 @@ for(let i=1;i<L-1;i++){
   else {Y[i]+=eps*ef[i-1];Y[len+i]+=eps*ez[i-1]}
 }
 const file=dir+[n,eps,raw,steps].join('_')+kind+(alt?'alt':'')+(scan||'')+'.csv'
-const taps=scan?(cycle?[.5,1,2,4,8,16]:ring?[.5,1,2,4,8]:[2,4,8,16,32]).map(R=>r.findIndex(x=>x>R)-1):[]
+const taps=scan?(farField?[.5,2,16,32,64]:cycle?[.5,1,2,4,8,16]:ring?[.5,1,2,4,8]:[2,4,8,16,32]).map(R=>r.findIndex(x=>x>R)-1):[]
 const samples=[]
 let csv='t,center,minN,rmin,half,coreF,dA,dB,mass,m4,flux,degree,q4,probe\n'
 if(alt)csv=csv.trim()+',maxDeltaC\n'
 if(ring)csv=csv.trim()+',F05,Z05,F1,Z1,F2,Z2,F4,Z4,F8,Z8\n'
 function record(t){
+  if(farField){
+    samples.push(t,X[L],X[L]-equilibriumMass,minN,Y[taps[0]]-F[taps[0]-1],Y[len+taps[1]]-Z[taps[1]-1])
+    for(const j of taps.slice(2)){
+      const c=-2*N[j]*r[j]**2
+      samples.push(X[j]/A[j],b[j]*Y[2*len+j],c*fx[j],b[j]*Y[3*len+j],c*w*(zx[j]+2*Y[len+j]/r[j]))
+    }
+    return
+  }
   if(cycle){
     samples.push(t,X[L]+share/r[L],minN,Math.exp(-a[L]),Y[core]-F[core-1])
     for(const j of taps){

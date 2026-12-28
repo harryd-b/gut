@@ -6,9 +6,9 @@ folder=previous.parent/'phase289'
 folder.mkdir(exist_ok=True)
 center=23.7023
 shares=[23.5,23.6,center,23.8,23.9]
-def seed(p):
-    for n in ([60,100] if p in (center,23.75) else [60]):
-        x=np.arange(1,22*n+1)/n
+def seed(p,destination=folder,extent=22,meshes=None):
+    for n in (meshes or ([60,100] if p in (center,23.75) else [60])):
+        x=np.arange(1,extent*n+1)/n
         r=x+6*(x-np.arctan(x))
         F,u,V,h,N,A,hy=fields(background(p),np.log(np.minimum(r,80)))
         F*=np.minimum(1,80/r)**2
@@ -26,6 +26,6 @@ def seed(p):
             y=CubicSpline(X,Y)(np.minimum(r,48))*window[:,None]
             state=np.column_stack([y,-1j*om*y/(A*N)[:,None]])
             data[label]=dict(freq=om.real,decay=-om.imag,real=state.real.T.tolist(),imag=state.imag.T.tolist())
-        (folder/f'seed{n}_{p}.json').write_text(json.dumps(data))
+        (destination/f'seed{n}_{p}.json').write_text(json.dumps(data))
 if __name__=='__main__':
     with ProcessPoolExecutor(4) as pool:list(pool.map(seed,shares))
