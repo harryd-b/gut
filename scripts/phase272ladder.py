@@ -5,7 +5,7 @@ import numpy as np
 from scipy.sparse import csr_matrix,vstack
 from scipy.sparse.linalg import eigsh
 
-def ladder(L,momenta=(0,1)):
+def ladder_blocks(L,theta=np.pi/4):
     links=[]
     P=np.zeros((L,3*L),dtype='b')
     for j in range(L):
@@ -16,8 +16,8 @@ def ladder(L,momenta=(0,1)):
     A=Space(links,P)
     n=len(A.v)
     H,T=parts(A)
-    D=projected(H,T,np.pi/4)
-    S=[(t-t.T)*np.sin(np.pi/4) for t in T]
+    D=projected(H,T,theta)
+    S=[(t-t.T)*np.sin(theta) for t in T]
     spins=range(1<<L)
     swap=A.F.reshape(-1,L,3)[:,:,[1,0,2]].copy()
     swap[:,:,2]*=-1
@@ -31,7 +31,7 @@ def ladder(L,momenta=(0,1)):
     ids=np.arange(n,dtype=np.int32)
     # Both involutions reverse plaquette signs. The vacuum is even under
     # both and the two probes are odd under both.
-    def block(m,parity,g):
+    def matrices(m,parity,g):
         q=2*np.pi*m/L
         dtype=complex if m else float
         rep=np.full((len(spins),n),n*len(spins),dtype=np.int32)
@@ -73,6 +73,16 @@ def ladder(L,momenta=(0,1)):
         K=vstack(rows,format='csr')
         del rows
         assert np.linalg.norm((K-K.getH()).data)<1e-7
+        return K,B
+    return A,matrices
+
+def ladder(L,momenta=(0,1)):
+    A,matrices=ladder_blocks(L)
+    n=len(A.v)
+    spins=range(1<<L)
+    def block(m,parity,g):
+        K,B=matrices(m,parity,g)
+        dim=K.shape[0]
         w,V=eigsh(K,k=1,which='SA',tol=2e-10,ncv=18,v0=np.random.default_rng(272).normal(size=dim))
         err=np.linalg.norm(K@V[:,0]-w[0]*V[:,0])
         assert err<1e-8
