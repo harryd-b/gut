@@ -4,10 +4,11 @@ const fs=require('node:fs')
 const scan=Number(process.argv[8])||0, share=scan?scan/100:.25
 const ring=['pulseZ','pulseF'].includes(process.argv[7])
 const farField=process.argv[7]==='farField'
-const dense=process.argv[7]==='dense'
+const pump=process.argv[7]==='pump'
+const dense=process.argv[7]==='dense'||pump
 const clock=process.argv[7]==='clock'||dense
 const cycle=process.argv[7]==='cycle'||farField||clock
-const dir=dense?'data/phase292/':clock?'data/phase291/':farField?'data/phase290/':cycle?'data/phase289/':ring?'data/phase288/':scan?'data/phase286/':'data/phase285/'
+const dir=pump?'data/phase293/':dense?'data/phase292/':clock?'data/phase291/':farField?'data/phase290/':cycle?'data/phase289/':ring?'data/phase288/':scan?'data/phase286/':'data/phase285/'
 const [n,eps,end,raw=0,steps=2]=process.argv.slice(2).map(Number)
 const kind=process.argv[7]||''
 const alt=process.argv[8]==='alt'
