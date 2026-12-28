@@ -4,9 +4,10 @@ const fs=require('node:fs')
 const scan=Number(process.argv[8])||0, share=scan?scan/100:.25
 const ring=['pulseZ','pulseF'].includes(process.argv[7])
 const farField=process.argv[7]==='farField'
-const clock=process.argv[7]==='clock'
+const dense=process.argv[7]==='dense'
+const clock=process.argv[7]==='clock'||dense
 const cycle=process.argv[7]==='cycle'||farField||clock
-const dir=clock?'data/phase291/':farField?'data/phase290/':cycle?'data/phase289/':ring?'data/phase288/':scan?'data/phase286/':'data/phase285/'
+const dir=dense?'data/phase292/':clock?'data/phase291/':farField?'data/phase290/':cycle?'data/phase289/':ring?'data/phase288/':scan?'data/phase286/':'data/phase285/'
 const [n,eps,end,raw=0,steps=2]=process.argv.slice(2).map(Number)
 const kind=process.argv[7]||''
 const alt=process.argv[8]==='alt'
@@ -170,7 +171,7 @@ function record(t){
 for(let m=0;m<=end*n*steps;m++){
   rhs(Y,d)
   if(!Number.isFinite(minN+A[1]+X[L]))throw Error('nonfinite at '+m*dt)
-  if(m%(n*steps/(cycle?5:20))===0 || minN<.01)record(m*dt)
+  if(m%(n*steps/(cycle&&!dense?5:20))===0 || minN<.01)record(m*dt)
   if(minN<.01 || m===end*n*steps)break
   sum.set(d)
   for(let s=1;s<=3;s++){
