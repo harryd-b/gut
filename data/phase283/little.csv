@@ -1,0 +1,7 @@
+representation,helicity,dimension
+vector,-1,0
+vector,0,1
+vector,1,0
+twoForm,-1,1
+twoForm,0,0
+twoForm,1,1
