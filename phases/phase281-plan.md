@@ -46,7 +46,7 @@ The omitted constants and complete incident sums cancel for these nonadjacent pa
 
 Define r as the minimum graph distance from either edge endpoint to any of the four fixed sites. Record whether the edge touches the box boundary. For each edge retain both r and its longitudinal position. Group into r=0, r=1 and r≥2. Within the last group separate edges strictly between the inner sites (both endpoint columns strictly between x+1 and x+d) from the remainder. For faces use the minimum over their vertices and tabulate separately.
 
-Primary test is 9 × 2, d=5, x=1. The strictly interior r≥2 group consists of just the central transverse rung. Its signed mean may vanish by symmetry while its second moment changes. Use 9 × 2, d=6 as a secondary test with interior longitudinal edges, explicitly labelled end-sensitive. Also report all edges crossing the central cut or cuts, even when r<2. A single rung cannot establish a radial decay law.
+Primary test is 9 × 2, d=5, x=1. The strictly interior r≥2 group consists of the central transverse rung and two longitudinal links on the opposite row. Report those orientations separately because symmetry can suppress a signed mean without suppressing its second moment. Use 9 × 2, d=6 as an end-sensitive secondary test with two transverse and four longitudinal links. Also report all edges crossing the central cut or cuts, even when r<2. These small groups cannot establish a radial decay law.
 
 ## D. Intervene on the same edges in every arm
 

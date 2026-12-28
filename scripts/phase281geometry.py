@@ -39,7 +39,10 @@ if __name__=='__main__':
                 row=geometry(L,W,d,x,y)
                 row['scope']='size only' if W==3 and L>5 else 'planned'
                 rows.append(row)
-                if (L,W,d,x,y)==(9,2,5,1):assert row['interior']==1 and row['longitudinal']==0
+                if (L,W,d,x,y)==(9,2,5,1):
+                    assert row['interior']==3 and row['longitudinal']==2
+                if (L,W,d)==(9,2,6):
+                    assert row['interior']==6 and row['longitudinal']==4
     root=Path(__file__).resolve().parents[1]/'data'/'phase281'
     root.mkdir(exist_ok=True)
     with (root/'geometry.csv').open('w',newline='') as f:
