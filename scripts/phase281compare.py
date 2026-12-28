@@ -50,6 +50,18 @@ def compare():
     assert checks
     print('Phase 278 regressions',checks)
     links=read('links')
+    aligned=[]
+    for mode in ['total','change','zero']:
+        def plane(L,x):
+            return {(int(t['aligned']),int(t['row']),t['direction']):float(t['integrated'])
+                    for t in links if caseof(t)==(L,2,3,x,0) and t['mode']==mode}
+        for L,x in [(5,0),(7,1),(9,0),(9,1)]:
+            p=plane(L,x);q=plane(9,2)
+            for h in sorted(p.keys()|q.keys()):
+                aligned.append(dict(L=L,x=x,mode=mode,column=h[0],row=h[1],direction=h[2],
+                                    source=p.get(h,''),centred9=q.get(h,''),
+                                    difference=q[h]-p[h] if h in p and h in q else ''))
+    save('aligned',aligned)
     idx={(caseof(t),t['mode'],int(t['a']),int(t['b'])):float(t['integrated']) for t in links}
     for t in links:
         L,W,d,x,y=caseof(t)
