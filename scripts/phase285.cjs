@@ -2,11 +2,12 @@
 'use strict'
 const fs=require('node:fs')
 const scan=Number(process.argv[8])||0, share=scan?scan/100:.25
-const dir=scan?'data/phase286/':'data/phase285/'
+const ring=['pulseZ','pulseF'].includes(process.argv[7])
+const dir=ring?'data/phase288/':scan?'data/phase286/':'data/phase285/'
 const [n,eps,end,raw=0,steps=2]=process.argv.slice(2).map(Number)
 const kind=process.argv[7]||''
 const alt=process.argv[8]==='alt'
-const seedPath=scan && scan!==25 ? dir+'seed'+n+'_'+scan+'.json':'data/phase285/seed'+n+kind+'.json'
+const seedPath=ring?dir+'seed'+n+'_'+scan+'.json':scan && scan!==25 ? dir+'seed'+n+'_'+scan+'.json':'data/phase285/seed'+n+kind+'.json'
 const [ef,ez,F,Z,fa,za,grid]=JSON.parse(fs.readFileSync(seedPath))
 const L=grid.length, len=L+2, tot=4*len, dt=1/(steps*n), k=.19,w=1-share,pi=Math.PI
 const vec=()=>new Float64Array(len), state=()=>new Float64Array(tot)
@@ -90,12 +91,16 @@ function rhs(y,out){
   }
 }
 if(!raw){rhs(Y,d);bias.set(d)}
-for(let i=1;i<L-1;i++){Y[i]+=eps*ef[i-1];Y[len+i]+=eps*ez[i-1]}
+for(let i=1;i<L-1;i++){
+  if(ring)Y[(kind==='pulseZ'?len:0)+i]+=eps*ef[i-1]
+  else {Y[i]+=eps*ef[i-1];Y[len+i]+=eps*ez[i-1]}
+}
 const file=dir+[n,eps,raw,steps].join('_')+kind+(alt?'alt':'')+(scan||'')+'.csv'
-const taps=scan?[2,4,8,16,32].map(R=>r.findIndex(x=>x>R)-1):[]
+const taps=scan?(ring?[.5,1,2,4,8]:[2,4,8,16,32]).map(R=>r.findIndex(x=>x>R)-1):[]
 const samples=[]
 let csv='t,center,minN,rmin,half,coreF,dA,dB,mass,m4,flux,degree,q4,probe\n'
 if(alt)csv=csv.trim()+',maxDeltaC\n'
+if(ring)csv=csv.trim()+',F05,Z05,F1,Z1,F2,Z2,F4,Z4,F8,Z8\n'
 function record(t){
   let da=0,db=0,half=NaN
   for(let i=1;i<=probe;i++){
@@ -110,6 +115,7 @@ function record(t){
   const row=[t,Math.exp(-a[L]),minN,r[imin],half,Y[core]-F[core-1],Math.sqrt(da),Math.sqrt(db),
     X[L]+share/r[L],X[i]/A[i],flux,Q[L],Q[i],r[i]]
   for(const j of taps){
+    if(ring){row.push(Y[j]-F[j-1],Y[len+j]-Z[j-1]);continue}
     // Each signed flux is the product of a time derivative and its conjugate stress.
     const c=-2*N[j]*r[j]**2
     samples.push(r[j],X[j]/A[j],b[j]*Y[2*len+j],c*fx[j],
@@ -140,5 +146,5 @@ for(let m=0;m<=end*n*steps;m++){
   for(let i=0;i<tot;i++)Y[i]+=dt/6*sum[i]
 }
 fs.writeFileSync(file,csv)
-if(scan)fs.writeFileSync(file.replace('.csv','.f64.gz'),require('node:zlib').gzipSync(Buffer.from(Float64Array.from(samples).buffer)))
+if(scan&&!ring)fs.writeFileSync(file.replace('.csv','.f64.gz'),require('node:zlib').gzipSync(Buffer.from(Float64Array.from(samples).buffer)))
 console.log(file,csv.trim().split('\n').at(-1))
