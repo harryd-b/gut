@@ -1,0 +1,12 @@
+# Phase 284 | Can a warped core select a long-range coupling?
+
+[Phase 282 roots](phase282-results.md) · [Phase 283 closure criterion](phase283-results.md)
+
+No observed constants. Use the actual 282 two-vector theory. Keep unit winding, total canonical strength, mass and stiffness fixed. The primary roots are the two at massless share s=1/4 and gravity κ=0.19. Compare s=1/2 and 3/4 at the same κ along the weak-gravity branch. The metric lapse is a geometric clock only. No identification with a modular generator is assumed.
+
+A. Derive the conserved current including the density measure. Separate radial breathing from a transverse source obtained by infinitesimal rotation of the winding. Rotation is a prescribed linear probe. Verify continuity and unit charge.
+B. Construct the exact finite-box source response for both transverse vector channels using the positive kinetic inner product. Use all dipole radial modes and verify against independent resolvent solves. Check what is excluded by symmetry and test source dependence.
+C. Separate lapse, radial geometry and profile changes by holding the current fixed under flat and metric substitutions. Require the same clock at infinity. Artificial substitutions diagnose sensitivity only.
+D. Measure absolute static susceptibility, spectral weights and response at imaginary frequencies 1/2 and 1 in massive-pole units. Use radial meshes doubled at fixed box and then double the box. Require static susceptibility and massive fraction to agree to 1% for quantitative comparisons. Do not equate any finite-box gap with a photon mass.
+E. Test both branches against coupled radial perturbations of the unit map and massive electric field after solving the gravitational constraint. Compare the frozen metric. Check for negative directions on two meshes and two domains. Confirm any negative direction by recomputing the nonlinear constrained mass at opposite small amplitudes. Keep static stability, dynamical lifetime and unrestricted nonspherical stability distinct.
+F. Compare the massless flux and asymptotic unit-source potential to the input coefficient. Reject unique selection by the tested radial condition if different shares survive at the same κ. A failure at one sampled share cannot identify a unique value. Use 1e-6 for charge and branch reproduction, 1e-7 for normalised spectral sum and resolvent errors, and require a negative direction to stay separated from zero by 1e-4 in the stated radial norm. Retain all failures.
