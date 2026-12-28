@@ -87,15 +87,7 @@ public class Phase264 extends Phase260 {
             for(int i=0;i<6*V*6;i++)move();
             validate();record();
             if((rep+1)%(count/2)==0){
-                // Only a shared edge can correlate two local ratios in the coherent state.
-        for(int h=0;h<2;h++)for(int i=0;i<V;i++)for(int j=0;j<3;j++){
-            double[] v=local[h];
-            double value=v[3*i+j]/(3*V);
-            aux[h][0]+=value*v[3*i+j];
-            aux[h][1]+=value*(v[3*next[3*i+j]+j]+v[3*next[3*i+(j+1)%3]+j])/2;
-            aux[h][2]+=value*v[3*next[3*i+(j+2)%3]+j];
-        }
-        for(int h=0;h<2;h++)for(int m=1;m<=2;m++){
+                for(int h=0;h<2;h++)for(int m=1;m<=2;m++){
                     double[] row=sum[h][m-1];
                     out.append(L+","+wind+","+id+","+(rep/(count/2))+","+count/2+","+h+","+m);
                     for(double x:row)out.append(","+x/(count/2));

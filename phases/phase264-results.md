@@ -120,19 +120,26 @@ orientation-averaged spectra obey exactly
 
     SL=A+4b,       ST=A+4b-b k^2.
 
-At L=24, zero winding, A=.235283 and b=-.052721. The implied constant
-is .024397. The two spectra differ by a term quadratic in k. A
+At L=24, zero winding, A=.233460 and b=-.052315. The implied constant
+is .024201. The two spectra differ by a term quadratic in k. A
 constant contribution to low-k power does not establish a magnetic sector.
 Even subtracting SL by hand leaves a k-dependent ratio for flat SD.
 The identity is specific to these amplitudes and local shifts.
 
 [Local check](../data/phase264/geometry.csv). The largest discrepancy
-between a direct ST and the local identity was -.00373 +/- .00095
+between a direct ST and the local identity was -.002813 +/- .000948
 at L=16, zero winding, sign change, m=2. A pre-specified follow-up
-with 64 fresh chains gave -.00094 +/- .00053. This is 1.76 errors
+with 64 fresh chains gave -.000016 +/- .000532. This is 0.03 errors
 from zero. Both results are retained. The original columns reproduced
 exactly when the local diagnostics were added.
 [Repeat](../data/phase264/replication.csv).
+
+Correction during Phase 265. The original implementation counted
+the last local self, edge and stack sample twice in each half.
+The corrected discrepancy is 2.97 standard errors (previously 3.94).
+All first 13 columns of both sample files reproduced exactly,
+including direct ST, SL and cross measurements. The original
+supplement records the reason for choosing the repeat cell.
 
 ## D. Does winding select quantum phases?
 
