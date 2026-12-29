@@ -1,0 +1,10 @@
+family,parameters,held,free
+full,5,balanced,3
+full,5,balanced_fixed_diagonal,2
+full,5,all_neutral,1
+edge,3,balanced,1
+edge,3,balanced_fixed_diagonal,0
+edge,3,all_neutral,0
+equal_edges,2,balanced,1
+equal_edges,2,balanced_fixed_diagonal,0
+equal_edges,2,all_neutral,0

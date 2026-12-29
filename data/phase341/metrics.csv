@@ -1,0 +1,5 @@
+case,common_norm,relative_residue,diagonal,smallest,all_neutral_unchanged
+unit,1,1,1,1,True
+edge,2,1/2,5/4,1,False
+full,2,1/2,13/12,1,True
+edge_soft,1/2,2,7/8,1/2,False
