@@ -1,0 +1,5 @@
+group,order,end0,end4,end6,end8,vol4,vol6,weak,H_RR,RRR,HH_R,H_R_end,R_RR,W_H,H_R
+all,48,1,1,1,2,0,0,0,0,0,0,2,1,0,0
+weak_oriented,24,1,1,1,4,1,0,1,1,0,0,4,2,0,0
+pair_oriented,24,1,1,2,2,0,1,0,0,2,0,4,4,0,0
+both_oriented,12,1,1,2,4,1,1,1,2,4,0,8,8,0,0
