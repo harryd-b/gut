@@ -1,0 +1,5 @@
+surface,odd,dimension,fixed,lines,homologyRank
+A,False,12,1,1,4
+A,True,12,0,0,4
+B,False,5,1,1,4
+B,True,5,0,1,4
