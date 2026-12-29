@@ -3,9 +3,9 @@ from phase284base import *
 from scipy.linalg import eig_banded, solve_banded
 from scipy.interpolate import CubicSpline
 
-def hessian(label,R,n,live,sol=None,strength=k,rate=None,seed=False):
+def hessian(label,R,n,live,sol=None,strength=k,rate=None,seed=False,share=None):
     if sol is None:sol=load(label)
-    w=1-cases[label]
+    w=1-(cases[label] if share is None else share)
     Y=np.linspace(np.log(.0005),np.log(R),n+1)
     y=(Y[1:]+Y[:-1])/2
     dy=Y[1]-Y[0];r=np.exp(y)

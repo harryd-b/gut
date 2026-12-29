@@ -12,11 +12,11 @@ def wave(l):
     # J per equilibrium optical distance for a circulating axial Maxwell mode.
     return r[:d],abs(u[:d])**2/b[:d],w.real/l
 
-def solve(p,g,n,R):
+def solve(p,g,n,R,profile=None):
     s=p/100
     r=np.geomspace(.0001,R,n+1)
     dr=np.diff(r);x=(r[:-1]+r[1:])/2
-    F,u,V,h,N,A,hy=fields(background(p,g),np.log(x))
+    F,u,V,h,N,A,hy=fields(background(p,g) if profile is None else profile,np.log(x))
     q=rad.charge(F);dq=-2*np.sin(F)**2*u/(np.pi*x)
     b=A*N
     D=diags([-1/dr,1/dr],[0,1],shape=(n,n+1))
@@ -47,7 +47,7 @@ def solve(p,g,n,R):
     row=dict(**meta,inertia=I,core=parts[0],massless=parts[1],massive=parts[2],
              infinity=asym,noDrag=locked,central=w[0],ring=np.interp(.483122,r,w),
              dipole=R*a[-1],balance=asym/I-1)
-    if p==target and g==k:
+    if profile is None and p==target and g==k:
         for j in range(0,n+1,max(1,n//400)):
             profiles.append(dict(**meta,r=r[j],drag=w[j],maxwell=a[j],proca=v[j]))
         for l in [16,32,48,64]:
