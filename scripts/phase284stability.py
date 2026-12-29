@@ -3,7 +3,8 @@ from phase284base import *
 from scipy.linalg import eig_banded, solve_banded
 from scipy.interpolate import CubicSpline
 
-def hessian(label,R,n,live,sol=None,strength=k,rate=None,seed=False,share=None):
+def hessian(label,R,n,live,sol=None,strength=k,rate=None,seed=False,share=None,
+            lock=0.,relative_bound=False):
     if sol is None:sol=load(label)
     w=1-(cases[label] if share is None else share)
     Y=np.linspace(np.log(.0005),np.log(R),n+1)
@@ -15,6 +16,12 @@ def hessian(label,R,n,live,sol=None,strength=k,rate=None,seed=False,share=None):
     e=np.array([.5,0,.5,0]);z=np.roll(e,1)
     de=np.array([-1.,0,1.,0])/dy;dz=np.roll(de,1)+2*z
     W=2*np.cos(2*F)+(qp(F)**2-2*np.sin(2*F)/np.pi*(q+w*h))/r**2
+    if relative_bound:
+        assert not live
+        W-=lock*r**2*np.sin(F)**2
+        w=1.  # Allow every fluctuating flux to screen, even the common vector.
+    else:
+        W+=lock*r**2*np.cos(2*F)
     def outer(a,b):return np.einsum('...i,...j->...ij',a,b)
     M=N[:,None,None]*(outer(de,de)+outer(dz,dz))+W[:,None,None]*outer(e,e)
     M+=np.sqrt(w)*qp(F)[:,None,None]*(outer(e,z)+outer(z,e))

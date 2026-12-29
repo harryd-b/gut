@@ -1,26 +1,29 @@
 """Supplementary Einstein constraints with a static electric Proca potential."""
 from phase282core import *
-def sources(r,z,s):
+def sources(r,z,s,lock=0.):
     F,u,V,h,C,a=z
     N=1-C; A=np.exp(a)
     q=charge(F)
     U=2*np.sin(F)**2+(s*q**2+(1-s)*(q+h)**2)/r**2
     P=(1-s)*(r*V/A)**2/N
     S=np.sin(2*F)+qp(F)*(q+(1-s)*h)/r**2
+    U+=lock*r**2*np.sin(F)**2
+    S+=lock*r**2*np.sin(F)*np.cos(F)
     return N,A,U,P,S
 
-def step(s,k,lo,hi,tol,prev,lapse=None):
+def step(s,k,lo,hi,tol,prev,lapse=None,lock=0.):
     def ode(y,z,param=None):
         strength=k if param is None else param[0]
         F,u,V,h,C,a=z
         r=np.exp(y)
-        N,A,U,P,S=sources(r,z,s)
+        N,A,U,P,S=sources(r,z,s,lock)
         return np.array([u,S/N-(1+(C-strength*U)/N)*u,-A*(charge(F)+h)/r,
                          -r**3*V/(A*N),strength*(N*u*u+U+P)-C,strength*(u*u+P/N)])
     def bc(a,b,param=None):
         strength=k if param is None else param[0]
         core=(1-s)*(lo*a[2]*np.exp(-a[5]))**2/3
-        return [a[1]-a[0]+np.pi,b[1]+2*b[0],a[3]+lo**3*a[2]*np.exp(-a[5])/3,
+        x=hi*np.sqrt(lock)
+        return [a[1]-a[0]+np.pi,b[1]+(2+x*x/(1+x))*b[0],a[3]+lo**3*a[2]*np.exp(-a[5])/3,
                 charge(b[0])+b[3]-hi*(1+hi)*b[2],a[4]-strength*(a[1]**2+core),b[5]]+([] if param is None else [a[5]-np.log(lapse)])
     y=np.linspace(np.log(lo),np.log(hi),801)
     z=prev.sol(y)
@@ -29,11 +32,11 @@ def step(s,k,lo,hi,tol,prev,lapse=None):
     assert sol.success,sol.message
     return sol
 
-def record(s,k,lo,hi,sol):
+def record(s,k,lo,hi,sol,lock=0.):
     y=np.linspace(np.log(lo),np.log(hi),20001)
     r=np.exp(y)
     F,u,V,h,C,a=z=sol.sol(y)
-    N,A,U,P,S=sources(r,z,s)
+    N,A,U,P,S=sources(r,z,s,lock)
     tail=s/hi+2*hi*F[-1]**2
     mass=(hi*C[-1]/k+tail)/2
     integral=(lo*C[0]/k+simpson(r*(N*u*u+U+P),x=y)+tail)/2
