@@ -1,0 +1,6 @@
+basis,law,parameters,rank,free
+invariant,full_L,3,2,1
+all_edges,full_L,48,47,1
+invariant,scalar_on_balanced,3,1,2
+invariant,zero_on_balanced,3,2,1
+invariant,zero_on_common,3,1,2
