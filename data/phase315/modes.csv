@@ -1,0 +1,13 @@
+axis,frequency,field,kernel,gauge,physical,weights
+z,1.0,metric,6,4,2,-2 2
+z,1.0,sigma,3,0,3,0 0 0
+z,1.0,Maxwell_control,3,1,2,-1 1
+z,1.25,metric,4,4,0,
+z,1.25,sigma,0,0,0,
+z,1.25,Maxwell_control,1,1,0,
+tilted,1.0,metric,6,4,2,-2 2
+tilted,1.0,sigma,3,0,3,0 0 0
+tilted,1.0,Maxwell_control,3,1,2,-1 1
+tilted,1.25,metric,4,4,0,
+tilted,1.25,sigma,0,0,0,
+tilted,1.25,Maxwell_control,1,1,0,
