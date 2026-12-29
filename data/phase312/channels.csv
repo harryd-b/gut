@@ -1,0 +1,4 @@
+model,N,prime,permutations,primitive,blocksAtZero,contrastIrreducible,pairOrbits,uniformModes,siteAlgebraDimension
+A,12,False,24,False,"[[0, 2], [0, 1, 2, 3], [0, 6, 10], [0, 5, 11]]",False,5,1,144
+B,5,True,5,True,[],False,2,1,25
+S4,4,False,24,True,[],True,1,1,16
