@@ -1,0 +1,49 @@
+axis_z,k,omega,field,physical,weights
+1.0,0.01,0.01,metric,2,-2 2
+1.0,0.01,0.01,sigma,3,0 0 0
+1.0,0.01,0.01,Maxwell_control,2,-1 1
+1.0,0.01,0.0125,metric,0,
+1.0,0.01,0.0125,sigma,0,
+1.0,0.01,0.0125,Maxwell_control,0,
+1.0,0.1,0.1,metric,2,-2 2
+1.0,0.1,0.1,sigma,3,0 0 0
+1.0,0.1,0.1,Maxwell_control,2,-1 1
+1.0,0.1,0.125,metric,0,
+1.0,0.1,0.125,sigma,0,
+1.0,0.1,0.125,Maxwell_control,0,
+1.0,1.0,1.0,metric,2,-2 2
+1.0,1.0,1.0,sigma,3,0 0 0
+1.0,1.0,1.0,Maxwell_control,2,-1 1
+1.0,1.0,1.25,metric,0,
+1.0,1.0,1.25,sigma,0,
+1.0,1.0,1.25,Maxwell_control,0,
+1.0,10.0,10.0,metric,2,-2 2
+1.0,10.0,10.0,sigma,3,0 0 0
+1.0,10.0,10.0,Maxwell_control,2,-1 1
+1.0,10.0,12.5,metric,0,
+1.0,10.0,12.5,sigma,0,
+1.0,10.0,12.5,Maxwell_control,0,
+0.8,0.01,0.01,metric,2,-2 2
+0.8,0.01,0.01,sigma,3,0 0 0
+0.8,0.01,0.01,Maxwell_control,2,-1 1
+0.8,0.01,0.0125,metric,0,
+0.8,0.01,0.0125,sigma,0,
+0.8,0.01,0.0125,Maxwell_control,0,
+0.8,0.1,0.1,metric,2,-2 2
+0.8,0.1,0.1,sigma,3,0 0 0
+0.8,0.1,0.1,Maxwell_control,2,-1 1
+0.8,0.1,0.125,metric,0,
+0.8,0.1,0.125,sigma,0,
+0.8,0.1,0.125,Maxwell_control,0,
+0.8,1.0,1.0,metric,2,-2 2
+0.8,1.0,1.0,sigma,3,0 0 0
+0.8,1.0,1.0,Maxwell_control,2,-1 1
+0.8,1.0,1.25,metric,0,
+0.8,1.0,1.25,sigma,0,
+0.8,1.0,1.25,Maxwell_control,0,
+0.8,10.0,10.0,metric,2,-2 2
+0.8,10.0,10.0,sigma,3,0 0 0
+0.8,10.0,10.0,Maxwell_control,2,-1 1
+0.8,10.0,12.5,metric,0,
+0.8,10.0,12.5,sigma,0,
+0.8,10.0,12.5,Maxwell_control,0,
