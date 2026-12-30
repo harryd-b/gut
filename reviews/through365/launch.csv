@@ -1,0 +1,4 @@
+linear_model,initial_position,initial_velocity,acceleration,squared_normal_acceleration
+signed,0 0 0 1 1 1 0 0 0 1 -1 -1,0 3 -3 -3 -3 0 -6 -3 -3 3 -3 0,0 0 0 -18 -18 -18 0 0 0 -18 18 18,0
+graph220,0 0 0 1 1 1 0 0 0 1 -1 -1,0 3 -3 -3 -3 0 -6 -3 -3 3 -3 0,0 1 -1 -7 -5 -4 2 1 3 -3 7 6,52/3
+graph365,0 0 0 1 1 1 0 0 0 1 -1 -1,0 3 -3 -3 -3 0 -6 -3 -3 3 -3 0,0 1 -1 -8 -6 -5 2 1 3 -4 8 7,52/3
