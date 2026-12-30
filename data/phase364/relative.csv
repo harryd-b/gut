@@ -1,0 +1,4 @@
+H_scale,partner_scale,bare_derivative,E_dressed_derivative,full_dressed_derivative
+1,1,-256*sqrt(3),0,0
+1,2,-736*sqrt(3),96*sqrt(3),0
+2,1,-1088*sqrt(3),-192*sqrt(3),0

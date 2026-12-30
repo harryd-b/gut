@@ -1,0 +1,6 @@
+case,original,modified,Qdot,Pdot
+aligned,355,355,256*sqrt(3),-256*sqrt(3)
+half,43,124769/32768,49*sqrt(3)/512,-49*sqrt(3)/512
+H_only,83,3,0,0
+partner_only,83,3,0,0
+invisible,21/4,960810055825/7925422620672,-7119559*sqrt(3)/764411904,7119559*sqrt(3)/764411904
