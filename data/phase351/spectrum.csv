@@ -1,0 +1,15 @@
+model,eigenvalue,multiplicity
+carrier,18,4
+carrier,0,8
+edges,6,12
+carrier_plus_spectators,19,4
+carrier_plus_spectators,1,8
+anisotropic,24,1
+anisotropic,18,3
+anisotropic,0,8
+blind,18,3
+blind,19/2 - sqrt(313)/2,1
+blind,sqrt(313)/2 + 19/2,1
+blind,0,7
+mixed,258/25,4
+mixed,96/25,8
