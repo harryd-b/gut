@@ -1,0 +1,5 @@
+space,generator,characteristic_polynomial,rank
+W,W1,x*(x**2 + 12),2
+R,W1,x**2*(x**2 + 12)**2,4
+R,U,(x**2 + 72)**3,6
+R,U_times_W1,x**2*(x**2 - 864)**2,4
