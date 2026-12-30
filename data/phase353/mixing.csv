@@ -1,0 +1,4 @@
+algebra,metric,crossing,silent,visible,commutes_with_rotations
+so3,3,1,1,0,0
+su3,8,4,3,1,0
+u3,9,5,4,1,1
