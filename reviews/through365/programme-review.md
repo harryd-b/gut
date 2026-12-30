@@ -1,5 +1,7 @@
 # What follows from the geometry? Programme review through Phase 365
 
+[Follow-up on state selection and modular transport](modular-origin.md)
+
 30 December 2026 · [Exact comparison](representation-tests.md) · [Phase inventory](coverage.csv) · [Reproduction code](../../scripts/review_through365.py) · [Earlier review](../through340/programme-review.md)
 
 ## Decision
