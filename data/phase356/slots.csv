@@ -1,0 +1,5 @@
+sector,real_dimension,carrier_multiplicity
+ordered,64,3
+symmetric,20,0
+alternating,4,1
+mixed,40,2
