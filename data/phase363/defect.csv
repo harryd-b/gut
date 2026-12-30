@@ -1,0 +1,21 @@
+state,rule,residual
+witness,frozen,sqrt(3)
+witness,clock,sqrt(3)
+witness,reversed,sqrt(3)
+witness,target,0
+common,frozen,0
+common,clock,0
+common,reversed,0
+common,target,0
+hidden,frozen,-64*sqrt(3)
+hidden,clock,-64*sqrt(3)
+hidden,reversed,-64*sqrt(3)
+hidden,target,0
+pair,frozen,0
+pair,clock,0
+pair,reversed,0
+pair,target,0
+asymmetric,frozen,sqrt(3)
+asymmetric,clock,sqrt(2) + sqrt(3)
+asymmetric,reversed,-sqrt(2) + sqrt(3)
+asymmetric,target,0
