@@ -1,0 +1,12 @@
+# Revised Phase 282 | Does a fixed second harmonic select a coupling?
+
+[Phase 161 action](phase161-equations.md) · [Phase 213 similarity](phase213-results.md) · [Phase 281](phase281-results.md)
+
+A. Trace the dependencies of winding, clocks, linear modes, field energy and matter through the active and superseded branches. Retain the Phase 103 restriction. No empirical charge, mass or speed may enter a solver.
+B. Test a new conditional extension of 161. Use a massless vector and a unit-mass Proca vector coupled to the same conserved degree current. Use natural units with 4πf=1 and total squared canonical coupling one. Fix the two vacuum dispersions and vary only the massless share s over 1/4, 1/2 and 3/4. The fixed massive pole breaks the similarity of 213. Verify the one-field s=1 limit. This is a falsification control, not an assignment to observed fields.
+C. Track action and clock units, information per area, modular gaps and which input would specify the charged spectral weight. Test for equivalence under field redefinition.
+D. Solve the nonlinear degree-one radial field and both potentials with no external holding. Use inner radius 1e-4 and outer 40, repeat at 5e-5 and 80. Require unit flux to 1e-5, converged positive mass and half-charge radius to 1e-4 relative, and normalized solver residual below 1e-6.
+E. Check radial stability by bounding the second variation or resolving the coupled Hessian on refined meshes. A negative lower estimate alone is inconclusive. Require a second independent check of energy balance. Distinguish radial, full 3D and quantum stability.
+F. Track the long-range coefficient and core mass / massive pole independently. Two resolved radially stable solutions with different coefficients and the same vacuum branches, winding, stiffness, total source norm and massive pole reject selection by these conditions alone. Failure to find a second branch cannot prove uniqueness. Do not select by numerical proximity.
+G. Implement a three-spatial-dimensional field solver for arbitrary static sources. Check non-spherical sources, Gauss residuals, reciprocal energy and separation of the two pole weights on cubic grids. Document what remains for unrestricted core evolution.
+H. Challenge the assumptions, including zero modes, weak stability tests, calibration by hand, unmarked spectra and the identification of a modular parameter with physical time. Keep all earlier negative results in scope.

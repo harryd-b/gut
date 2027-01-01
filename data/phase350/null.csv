@@ -1,0 +1,4 @@
+model,rank,null_cost,single_cost,pair_half_slope
+carrier,4,0,6,-3
+edges,12,18,6,0
+carrier_plus_spectators,12,3,7,-3

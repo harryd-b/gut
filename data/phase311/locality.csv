@@ -1,0 +1,9 @@
+surface,kinetic,restoring,free
+A,False,False,31
+A,False,True,7
+A,True,False,7
+A,True,True,1
+B,False,False,7
+B,False,True,2
+B,True,False,2
+B,True,True,1

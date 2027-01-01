@@ -1,0 +1,4 @@
+state,bare_Qdot,moving_pdot_at_zero,moving_total_at_zero
+invisible,-sqrt(3),sqrt(3),0
+square,64*sqrt(3),-64*sqrt(3),0
+common,0,0,0

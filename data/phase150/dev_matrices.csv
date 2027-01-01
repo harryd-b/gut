@@ -1,0 +1,7 @@
+state,time,cyclic_dimension,spread,generated_dimension
+product,0.0,4,0.0,4
+product,0.25,4,7.850462293418876e-17,4
+product,-0.25,4,7.850462293418876e-17,4
+correlated,0.0,4,0.0,4
+correlated,0.25,4,0.282595812130096,8
+correlated,-0.25,4,0.282595812130096,8

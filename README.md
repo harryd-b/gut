@@ -24,6 +24,8 @@ Four red-team campaigns (two internal, two context-free adversarial) audited the
 
 ## Start here
 
+The [programme review through Phase 365](reviews/through365/programme-review.md) traces the successor investigations and separates the surface catalogue, canonical readings and field models. The [exact comparisons](reviews/through365/representation-tests.md) test where their dynamics disagree. The Phase 103 closure above remains the verdict on the original construction.
+
 | Read this | For |
 |---|---|
 | `core/CORE-geometry-first-v7.md` | **the authoritative core document** (7th issue; supersedes v6 and all earlier `CORE-*`) |

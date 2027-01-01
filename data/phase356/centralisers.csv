@@ -1,0 +1,7 @@
+action,real_dimension,canonical_dimension
+carrier_rot,4,1
+carrier_Lorentz,2,0
+carrier_full,1,0
+vector_full,1,-
+adjoint_full,1,-
+two_real_copies,4,1

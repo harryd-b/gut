@@ -1,0 +1,9 @@
+mass,frequency,helicity,energy,chirality,scaled_copy_charge
+0,1,1,1,1,0
+0,1,-1,1,-1,0
+0,-1,1,-1,-1,0
+0,-1,-1,-1,1,0
+1,1,1,sqrt(2),sqrt(2)/2,sqrt(2)/2
+1,1,-1,sqrt(2),-sqrt(2)/2,sqrt(2)/2
+1,-1,1,-sqrt(2),-sqrt(2)/2,-sqrt(2)/2
+1,-1,-1,-sqrt(2),sqrt(2)/2,-sqrt(2)/2

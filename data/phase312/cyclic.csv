@@ -1,0 +1,5 @@
+N,prime,properDivisors,divides48,divides10
+4,False,[2],True,False
+5,True,[],False,True
+12,False,"[2, 3, 4, 6]",True,False
+137,True,[],False,False

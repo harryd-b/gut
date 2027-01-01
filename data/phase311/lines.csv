@@ -1,0 +1,4 @@
+surface,odd,pattern,negativeActions,firstPairing,norm,residue
+A,False,1 1 1 1 1 1 1 1 1 1 1 1,0,1,12,0.08333333333333333
+B,False,1 1 1 1 1,0,1,5,0.2
+B,True,1 1 -1 -1 -1,5,1,5,0.2

@@ -1,0 +1,7 @@
+surface,group,order,orbit,fixed,bilinear,metrics
+A,short,48,12,0,2,1
+A,all,48,12,0,2,1
+A,marked,4,1,0,8,6
+B,short,10,5,0,4,2
+B,all,10,5,0,4,2
+B,marked,2,1,0,16,10

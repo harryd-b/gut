@@ -1,0 +1,5 @@
+label,symmetric_form_row_major
+r,6 -3 -3 0 -3 6 0 3 -3 0 6 -3 0 3 -3 6
+q1,3*sqrt(2) 0 -3*sqrt(2) 3*sqrt(2) 0 0 0 -3*sqrt(2) -3*sqrt(2) 0 0 0 3*sqrt(2) -3*sqrt(2) 0 -3*sqrt(2)
+q2,0 0 3*sqrt(2) 0 0 3*sqrt(2) -3*sqrt(2) 3*sqrt(2) 3*sqrt(2) -3*sqrt(2) -3*sqrt(2) 0 0 3*sqrt(2) 0 0
+q3,-3*sqrt(2) 3*sqrt(2) 0 3*sqrt(2) 3*sqrt(2) -3*sqrt(2) -3*sqrt(2) 0 0 -3*sqrt(2) 3*sqrt(2) -3*sqrt(2) 3*sqrt(2) 0 -3*sqrt(2) 3*sqrt(2)

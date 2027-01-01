@@ -1,0 +1,3 @@
+surface,rank,traceInSpan,traceWeight,fullFixedWeight
+A,10,True,0.25,0.24999999999999956
+B,5,False,0.25,0.26393202250021025

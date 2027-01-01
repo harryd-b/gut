@@ -1,0 +1,12 @@
+model,edge_only,full_L,kinetic_diagonal,source_norm2,b,m,v,mb,abs_ratio,common_residue,balanced_residue
+base,False,False,1,1,1,1,1,1,1,1,1
+only_mb,False,False,4,1,1/2,1,1/2,1/2,1,1/4,1/4
+only_ratio,False,False,15/4,1,1,1,1/2,1,1/2,1,1/4
+edge-1/12,True,False,1,1,sqrt(2),1,sqrt(42)/7,sqrt(2),sqrt(21)/7,2,6/7
+edge1/12,True,False,1,1,sqrt(6)/3,1,sqrt(30)/5,sqrt(6)/3,3*sqrt(5)/5,2/3,6/5
+rigid,True,True,1,1,1,1,1,1,1,1,1
+moved,True,True,16/25,1,5/4,4/5,5/4,1,1,25/16,25/16
+new_length,True,True,1,1,1,5/4,1,5/4,1,1,1
+vertex-1/16,True,True,1,53/128,1,1,1/2,1,1/2,1,1/4
+vertex-2/7,True,True,1,1,1,1,-9/7,1,9/7,1,81/49
+vertex1,True,True,1,55,1,1,9,1,9,1,81

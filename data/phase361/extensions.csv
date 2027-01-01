@@ -1,0 +1,11 @@
+seed,outside_R_rank,lap_comm_rank,change_on_H_rank,obstruction_rank
+1,0,0,0,0
+2,0,0,0,0
+3,1,2,0,2
+4,1,2,0,2
+5,1,2,0,2
+6,1,2,0,2
+7,0,0,0,0
+8,1,2,0,2
+9,0,0,0,0
+10,1,2,0,2

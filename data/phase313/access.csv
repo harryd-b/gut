@@ -1,0 +1,7 @@
+surface,mode,minimum,solutions,example
+A,absolute,4,312,"(0, 1, 2, 4)"
+A,signed up to row reversal,4,315,"(0, 1, 2, 3)"
+A,absolute plus neighbour counts,2,48,"(0, 4)"
+B,absolute,3,5,"(0, 1, 2)"
+B,signed up to row reversal,3,5,"(0, 1, 2)"
+B,absolute plus neighbour counts,2,10,"(0, 1)"

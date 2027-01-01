@@ -1,0 +1,2 @@
+common,cubic_frequency_factor,torque_polynomial,mean
+12,13,1680*sqrt(3)*t**6/31 + 11760*sqrt(3)*t**4/31,4935*sqrt(3)/31

@@ -1,0 +1,7 @@
+# Regenerable trajectories. Keep diagnostics and the figure tracked.
+flat[0-9]*.csv
+live[0-9]*.csv
+frozen[0-9]*.csv
+*-ensemble.csv
+moving.csv
+fine.csv

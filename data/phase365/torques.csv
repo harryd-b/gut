@@ -1,0 +1,9 @@
+test,generator,average_coefficient
+standing_R,T,0
+standing_R,R,-6*sqrt(3)
+standing_R,E,-6*sqrt(3)
+standing_R,2T+R,-6*sqrt(3)
+mixed,T,16*sqrt(3)
+mixed,R,24*sqrt(3)
+mixed,E,40*sqrt(3)
+mixed,2T+R,56*sqrt(3)

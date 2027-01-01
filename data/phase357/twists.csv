@@ -1,0 +1,10 @@
+pattern,rotation_boost,rotation_shift,B_component,A_component,norm_squared,generator_coordinates
+equal,0,0,0,0,0,0 0 0 6*sqrt(2) 0 0 0 0 0 0
+single,0,0,0,0,9,-1/2 0 1/2 13*sqrt(2)/2 1/2 0 1/2 0 -sqrt(2)/2 0
+distinct,11,39*sqrt(2),11/2,-39*sqrt(2)/2,214401/4,2 5 -8 39*sqrt(2) 2 -5 -4 7*sqrt(2) 5*sqrt(2) 0
+quartets123,0,0,0,0,0,0 0 0 12*sqrt(2) 0 0 0 0 0 0
+quartets132,0,0,0,0,0,0 0 0 12*sqrt(2) 0 0 0 0 0 0
+quartets213,0,0,0,0,0,0 0 0 12*sqrt(2) 0 0 0 0 0 0
+quartets231,0,0,0,0,0,0 0 0 12*sqrt(2) 0 0 0 0 0 0
+quartets312,0,0,0,0,0,0 0 0 12*sqrt(2) 0 0 0 0 0 0
+quartets321,0,0,0,0,0,0 0 0 12*sqrt(2) 0 0 0 0 0 0
